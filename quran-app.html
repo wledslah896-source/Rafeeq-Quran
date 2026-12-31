@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفيق القرآن</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f5;--card:#fff;--ink:#18211e;--main:#155e4b;--gold:#a07a2a;--line:#e4e8e3;--hero:#0e3f32}
+:root[data-theme=paper]{--bg:#ece3cf;--card:#fbf5e6;--ink:#2d2316;--main:#75471f;--gold:#96701f;--line:#ddcea9;--hero:#4f3118}
+:root[data-theme=blue]{--bg:#f2f5f9;--card:#fff;--ink:#162033;--main:#1f4e79;--gold:#9b772c;--line:#dfe6ee;--hero:#14304d}
+:root[data-theme=rose]{--bg:#f8f3f3;--card:#fffdfd;--ink:#2b1b1f;--main:#7c2f45;--gold:#9a7230;--line:#ecdfe1;--hero:#53202f}
+:root[data-theme=night]{color-scheme:dark;--bg:#0a0d0e;--card:#14191b;--ink:#ece8dd;--main:#72c7a6;--gold:#d9b86a;--line:#252d30;--hero:#10261f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--ink);font:16px/1.7 Tajawal,sans-serif;padding:0 14px 110px}
+h1,h2,h3,nav b{font-family:'Reem Kufi',Tajawal,sans-serif}
+h2{font-size:21px;margin:18px 0 10px;color:var(--main)}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+button{cursor:pointer}button:active{transform:scale(.98)}
+button.p{background:var(--main);color:var(--bg);border-color:var(--main);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.row>select,.row>input{flex:1;min-width:0}
+.q{font-family:'Amiri Quran',serif;font-size:var(--fs,24px);line-height:2.5;text-align:justify}
+.page{background:var(--card);padding:10px 14px;min-height:65vh;border:1px solid var(--gold);border-radius:4px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 6px var(--gold),0 8px 24px #0001}
+:root[data-m=plain] .page{border:0;box-shadow:none;background:transparent;padding:6px 0}
+:root[data-m=soft] .page{border:0;border-radius:22px;box-shadow:0 10px 30px #0002;padding:16px}
+.ph{display:flex;justify-content:space-between;font:14px 'Reem Kufi';color:var(--gold);border-bottom:1px solid var(--line);padding:4px}
+.page span{cursor:pointer;border-radius:6px}.page span.on{background:color-mix(in srgb,var(--gold) 24%,transparent)}
+.sname{text-align:center;font:22px 'Reem Kufi';color:var(--main);border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--gold);border-radius:30px;margin:12px 0 4px;padding:4px}
+.bsm{text-align:center}.n{color:var(--gold);font-size:.75em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.opt{display:block;width:100%;text-align:right;margin:8px 0}
+.ok{background:#1f7a46!important;color:#fff}.no{background:#a33a32!important;color:#fff}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:12px;padding:10px 0;font-size:19px}
+nav[hidden],#player[hidden]{display:none}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:22px 18px;margin:14px 0}
+.hero h1{margin:0;font-size:30px;color:#efd494}
+.hero button{margin-top:14px;background:#ffffff1c;border-color:#ffffff38;width:100%;text-align:right}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu button{text-align:right;padding:16px;border-radius:20px;line-height:1.5}
+.menu svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.menu b{display:block;margin-top:8px}.menu small{opacity:.65}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.chips button{min-width:46px}
+dialog{width:94%;max-height:82vh;background:var(--card);color:var(--ink);border:0;border-radius:22px;box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+#player{position:fixed;bottom:10px;left:10px;right:10px;max-width:620px;margin:auto;background:var(--card);border:1px solid var(--gold);border-radius:18px;box-shadow:0 8px 30px #0003;padding:8px;display:flex;gap:6px;align-items:center;justify-content:space-between}
+.page{background:#fdf8e9;color:#1d170c;margin-bottom:12px}
+:root[data-theme=night] .page{background:#101314;color:#ece8dd}
+.page .q{text-align-last:center;line-height:2.3}.page .sname{color:inherit}
+.pno{text-align:center;color:var(--gold);border-top:1px solid var(--line);font-family:'Reem Kufi'}
+
+#full{width:100%}
+:root:not([data-m=plain]):not([data-m=soft]) .page{position:relative;padding:28px 26px;border:2px solid var(--main);box-shadow:0 8px 24px #0001}
+:root:not([data-m=plain]):not([data-m=soft]) .page::before{content:'';position:absolute;inset:2px;background:var(--main);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") top/18px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") bottom/18px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") left/18px 18px repeat-y,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") right/18px 18px repeat-y;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") top/18px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") bottom/18px 18px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") left/18px 18px repeat-y,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M9 1l2.3 5.700L17 9l-5.700 2.3L9 17l-2.3-5.700L1 9l5.700-2.3z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='18' cy='0' r='3'/%3E%3Ccircle cx='0' cy='18' r='3'/%3E%3Ccircle cx='18' cy='18' r='3'/%3E%3C/svg%3E") right/18px 18px repeat-y;pointer-events:none}
+:root:not([data-m=plain]):not([data-m=soft]) .page::after{content:'';position:absolute;inset:21px;border:1px solid var(--gold);pointer-events:none}
+.sname{background:color-mix(in srgb,var(--main) 10%,transparent);border-color:var(--main)}
+#player{display:block;bottom:0;left:0;right:0;border-radius:20px 20px 0 0;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+#pn{text-align:center;font-size:14px;color:var(--gold)}
+.ctl{display:flex;direction:rtl;gap:5px;justify-content:center;align-items:center}.ctl button,.ctl select{padding:6px 10px}
+#pp{width:54px;height:54px;border-radius:50%;font-size:22px}
+body{padding-bottom:180px}
+.ctl{margin:4px 0}.ctl select{flex:1;min-width:0}body{padding-bottom:240px}
+:root:is([data-m=royal],[data-m=arch],[data-m=lines]) .page::before,:root:is([data-m=royal],[data-m=arch],[data-m=lines]) .page::after{display:none}
+:root[data-m=royal] .page{border:8px double var(--gold);border-radius:6px;padding:16px}
+:root[data-m=arch] .page{border:2px solid var(--main);outline:1px solid var(--gold);outline-offset:4px;border-radius:90px 90px 12px 12px;padding:34px 16px 14px}
+:root[data-m=lines] .page{border:0;border-inline:3px solid var(--main);border-radius:0;padding:12px;background-image:repeating-linear-gradient(transparent 0 calc(var(--fs,24px)*2.3 - 1px),var(--line) 0 calc(var(--fs,24px)*2.3))}
+#player[hidden]{display:none}
+.ln{display:flex;justify-content:center;white-space:nowrap;width:100%}.ln span{flex:none}
+:root .page{padding-inline:24px}#pr{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:var(--card);border-radius:16px;text-align:center;padding:10px;font-size:13px;box-shadow:0 4px 14px #0001}.stats b{display:block;font-size:22px;color:var(--main)}
+.menu button{box-shadow:0 4px 14px #0001;border:0}.menu i{display:inline-block;padding:8px;line-height:0;border-radius:14px;background:color-mix(in srgb,var(--main) 12%,transparent)}
+:root .page .q .ln{overflow:hidden}:root:not([data-m=plain]):not([data-m=soft]):not([data-m=royal]):not([data-m=arch]):not([data-m=lines]) .page{padding:30px 30px}
+:root{--bg:#f5f3ee;--card:#fffefb;--ink:#14231f;--main:#0f4c45;--gold:#a8823a;--line:#e7e1d4;--hero:#0c3b36}
+:root[data-theme=paper]{--bg:#efe7d6;--card:#fbf7ec;--ink:#2b2318;--main:#6b4423;--gold:#9a742c;--line:#e0d3b5;--hero:#4a301a}
+:root[data-theme=blue]{--bg:#f2f4f8;--card:#fff;--ink:#131c2e;--main:#1b3a5c;--gold:#a8823a;--line:#dde3ec;--hero:#132b46}
+:root[data-theme=rose]{--bg:#f6f2f1;--card:#fffdfc;--ink:#2a1b1e;--main:#6d2b3b;--gold:#a47c3c;--line:#eadfdc;--hero:#4d1e2a}
+:root[data-theme=night]{--bg:#0b1110;--card:#131c1a;--ink:#ebe7dc;--main:#7fc4b4;--gold:#d3b06a;--line:#233230;--hero:#0f2b27}
+.hero{background:linear-gradient(140deg,var(--hero),color-mix(in srgb,var(--hero) 70%,#000));border-bottom:3px solid #c9a55c}
+.box,.menu button,.stats div{border:1px solid var(--line);box-shadow:0 2px 10px #0000000a}
+:root:is([data-m=emerald],[data-m=gold],[data-m=parch],[data-m=sea]) .page::before,:root:is([data-m=emerald],[data-m=gold],[data-m=parch],[data-m=sea]) .page::after{display:none}
+:root[data-m=emerald] .page{border:10px solid #0f4c45;outline:2px solid #c9a55c;outline-offset:-6px;border-radius:14px;padding:18px}
+:root[data-m=gold] .page{border:3px solid #b8943f;box-shadow:0 0 0 3px var(--card),0 0 0 5px #b8943f,0 0 0 9px var(--card),0 0 0 10px #b8943f;margin:12px;border-radius:2px}
+:root[data-m=parch] .page{border:0;background:radial-gradient(circle,#f7ecd0,#e6d2a4);color:#2c2012;box-shadow:inset 0 0 40px #8a6a2a66;border-radius:6px}
+:root[data-m=sea] .page{border:6px ridge #27567f;border-radius:30px 30px 8px 8px;padding:18px}
+.q.zm .ln{flex-wrap:wrap;white-space:normal}
+</style>
+</head>
+<body>
+<nav id="nav" hidden><button id="home">الرئيسية</button><b id="ttl"></b></nav>
+<main id="app"><h2>جاري تحميل المصحف…</h2><p>أول مرة محتاجة إنترنت.</p></main>
+<dialog id="dlg"></dialog>
+<div id="player" dir="rtl" hidden><div id="pn">اضغط تشغيل لتبدأ السورة</div>
+<div class="ctl" dir="ltr"><span id="t1">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" style="flex:1;padding:0"><span id="t2">0:00</span></div>
+<div class="ctl" dir="ltr"><button id="nx">⏭</button><button id="fw">+10</button><button id="pp" class="p">▶</button><button id="bw">-10</button><button id="pv">⏮</button></div>
+<div class="ctl"><button id="rb" style="flex:1">القارئ</button><select id="pr"><option value="">العفاسي</option></select><button id="sp">1×</button><button id="px">■</button></div></div>
+<audio id="full" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S=[],A=[],tab='mushaf',page=store.get('page',1),prefix={},same={};
+
+/* التحميل والتخزين للاستخدام بدون نت */
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open('quran',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=rej})}
+async function edition(id){
+  let d;try{d=await db()}catch(e){}
+  if(d){const c=await new Promise(res=>{const r=d.transaction('s').objectStore('s').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>res()});if(c)return c}
+  const r=await fetch('https://api.alquran.cloud/v1/quran/'+id);if(!r.ok)throw 0;
+  const data=(await r.json()).data.surahs;
+  if(d)d.transaction('s','readwrite').objectStore('s').put(data,id);
+  return data;
+}
+const norm=t=>t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\uFEFF]/g,'').replace(/[أإآٱ]/g,'ا').trim();
+const words=t=>{const o=[];let pre='';for(const w of t.split(/\s+/)){if(/[\u0621-\u064A\u0671]/.test(w)){o.push(pre+w);pre=''}else if(o.length)o[o.length-1]+=' '+w;else pre+=w+' '}return o};
+const key=a=>words(a.text).slice(0,3).map(norm).join(' ');
+
+async function init(){
+  try{
+    const [u,s,t]=await Promise.all(['quran-uthmani','quran-simple-clean','ar.muyassar'].map(edition));
+    u.forEach((su,i)=>{
+      S.push({n:su.number,name:su.name,start:A.length});
+      su.ayahs.forEach((a,j)=>{
+        let text=a.text.replace('\uFEFF','').trim(), plain=s[i].ayahs[j].text.replace('\uFEFF','').trim();
+        if(j==0&&su.number!=1&&su.number!=9){text=text.split(' ').slice(4).join(' ');plain=plain.split(' ').slice(4).join(' ')}
+        A.push({id:A.length,g:a.number,s:su.number,a:a.numberInSurah,j:a.juz,q:a.hizbQuarter,p:a.page,text,plain:norm(plain),tf:t[i].ayahs[j].text});
+      });
+    });
+    if(S.length!==114||A.length!==6236)throw 0;
+    A.forEach(a=>{(same[a.plain]??=[]).push(a)});
+    A.forEach(a=>{if(words(a.text).length>4)(prefix[key(a)]??=[]).push(a)});
+    $('#home').onclick=()=>open_('home');
+    tab='home';
+    show();
+  }catch(e){app.innerHTML='<h2>التحميل ما تمش</h2><p>اتأكد من الإنترنت وحاول تاني.</p><button onclick="location.reload()">حاول تاني</button>'}
+}
+const MENU=[['mushaf','المصحف','الفهرس بالسور والأجزاء والأرباع'],['quiz','الاختبارات','المتشابهات والحفظ'],['daily','ورد اليوم','اختبار يومي'],['hifz','حفظي','خطة ومراجعة'],['ahkam','الأحكام','التجويد'],['hadith','الحديث','مع الشرح'],['stories','القصص والغزوات','من آيات القرآن'],['similar','المتشابهات','مجموعات حسب السورة'],['riwaya','الروايات','حفص وشعبة وورش وغيرها'],['more','المزيد','الأذكار والقبلة'],['prayer','الصلاة','المواقيت والتذكيرات']];
+let mview='index',target=null,itab='s';
+function open_(t){tab=t;mview='index';target=null;show()}
+function bar(){const v=(tab=='mushaf'&&mview=='page')||tab=='riwaya'||cur!=null;$('#player').hidden=!v;document.body.style.paddingBottom=v?'240px':'30px'}
+function show(){
+  bar();
+  $('#nav').hidden=tab=='home';
+  $('#ttl').textContent=MENU.find(m=>m[0]==tab)?.[1]??'';
+  ({home,mushaf,quiz,daily,hifz,ahkam,hadith,similar,riwaya,stories,more,prayer})[tab]();scrollTo(0,0);
+}
+const ICON={prayer:'M12 3v3M6 21v-8a6 6 0 0 1 12 0v8M3 21h18M10 21v-4h4v4',stories:'M4 19V5l8 3 8-3v14l-8 3zM12 8v14',riwaya:'M5 4h14v16H5zM9 8h6M9 12h6M9 16h4',mushaf:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',quiz:'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18h.01M4 4h16v16H4z',daily:'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4M9 14l2 2 4-4',hifz:'M12 3l2.5 5.5 6 .7-4.5 4 1.3 6L12 16l-5.3 3.200 1.3-6-4.5-4 6-.7z',ahkam:'M5 10v4M9 6v12M13 9v6M17 4v16M21 11v2',hadith:'M6 3h11a2 2 0 0 1 2 2v16l-5-3-5 3V5',similar:'M4 4h11v11H4zM9 9h11v11H9z',more:'M5 12h.01M12 12h.01M19 12h.01'};
+function home(){
+  const r=store.get('rev',{}),dn=Object.values(r).filter(x=>x.due<=today()).length,days=Object.keys(store.get('daily',{})).length;
+  const card=k=>{const [,t,d]=MENU.find(m=>m[0]==k);return `<button data-t="${k}"><i><svg viewBox="0 0 24 24"><path d="${ICON[k]}"/></svg></i><b>${t}</b><small>${d}</small></button>`};
+  app.innerHTML=`<header class="hero"><small>السلام عليكم</small><h1>رفيق القرآن</h1><button id="cont">تابع القراءة: ${S[A.find(a=>a.p==page).s-1].name}، صفحة ${page} ←</button></header>
+  <div class="stats"><div><b>${days}</b>أيام اختبار</div><div><b>${dn}</b>للمراجعة</div><div><b>${Math.round(page/604*100)}%</b>موضع القراءة</div></div>
+  ${[['القرآن',['mushaf','riwaya','similar','stories']],['الحفظ والمراجعة',['hifz','quiz','daily']],['العلم والذكر',['ahkam','hadith','more','prayer']]].map(([t,l])=>`<h2>${t}</h2><div class="menu">${l.map(card).join('')}</div>`).join('')}`;
+  $('#cont').onclick=()=>{tab='mushaf';mview='page';show()};
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>open_(b.dataset.t));
+}
+function look(){
+  const set=(a,l)=>`<div class="row">${l.map(([k,t])=>`<button data-${a}="${k}">${t}</button>`).join('')}</div>`;
+  dlg.innerHTML=`<h2>حجم الخط</h2><div class="row"><button id="zo">أصغر</button><b id="zv">${Math.round(zoom*100)}%</b><button id="zi">أكبر</button></div><p><small>عند 100% السطور مطابقة للمصحف، وعند التكبير الكلام بينزل لسطر جديد جوه الإطار.</small></p><button class="opt" id="dl">تنزيل المصحف للقراءة بدون نت</button><h2>لون التطبيق</h2>${set('c',[['','زمردي'],['paper','ورقي'],['blue','أزرق'],['rose','عنابي'],['night','ليلي']])}<h2>شكل صفحة المصحف</h2>${set('f',[['','مزخرف'],['soft','ناعم'],['plain','بسيط'],['royal','ملكي'],['arch','محراب'],['lines','مسطّر'],['emerald','زمردي'],['gold','ذهبي'],['parch','رق قديم'],['sea','لازوردي']])}<button class="p" id="ok">تم</button>`;
+  dlg.onclick=e=>{const d=e.target.dataset;if(d.c!==undefined)theme(d.c);if(d.f!==undefined){document.documentElement.dataset.m=d.f;store.set('frame',d.f)}};
+  const z=d=>{zoom=Math.min(2.2,Math.max(1,Math.round((zoom+d)*10)/10));store.set('zoom',zoom);$('#zv').textContent=Math.round(zoom*100)+'%';document.body.style.setProperty('--fs',24*zoom+'px');document.querySelectorAll('.q[data-base]').forEach(sizeQ)};
+  $('#zo').onclick=()=>z(-.2);$('#zi').onclick=()=>z(.2);$('#dl').onclick=download;
+  $('#ok').onclick=()=>dlg.close();dlg.showModal();
+}
+function goAyah(a){page=a.p;target=a.id;mview='page';store.set('page',page);show();app.querySelector(`[data-i="${a.id}"]`)?.scrollIntoView({block:'center'})}
+function index(){
+  const row=(i,t,d)=>`<button class="opt" data-go="${i}"><b>${t}</b><br><small>${d}</small></button>`;
+  const first=k=>{const seen=new Set();return A.filter(a=>!seen.has(a[k])&&seen.add(a[k]))};
+  const list={
+    s:()=>S.map(s=>row(s.start,`${s.n}. ${s.name}`,`صفحة ${A[s.start].p}`)),
+    j:()=>first('j').map(a=>row(a.id,`الجزء ${a.j}`,`${ref(a)} - صفحة ${a.p}`)),
+    q:()=>first('q').map(a=>row(a.id,`الجزء ${Math.ceil(a.q/8)}، الحزب ${Math.ceil(a.q/4)}، الربع ${(a.q-1)%4+1}`,`${words(a.text).slice(0,4).join(' ')} … ${ref(a)}`))
+  };
+  app.innerHTML=`<button class="opt p" id="cont">متابعة القراءة من صفحة ${page}</button>
+  <div class="row">${[['s','السور'],['j','الأجزاء'],['q','الأرباع']].map(([k,t])=>`<button data-k="${k}" class="${k==itab?'p':''}" style="flex:1">${t}</button>`).join('')}</div>
+  <div class="row"><input id="find" placeholder="ابحث بكلمة"><button id="mk">العلامات</button></div>${list[itab]().join('')}`;
+  $('#cont').onclick=()=>{mview='page';show()};
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{itab=b.dataset.k;show()});
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goAyah(A[b.dataset.go]));
+  $('#mk').onclick=()=>results('العلامات',store.get('marks',[]).map(i=>A[i]));
+  $('#find').onchange=e=>{const q=norm(e.target.value);if(q)results('نتائج البحث',A.filter(a=>a.plain.includes(q)))};
+}
+const sOpts=sel=>S.map(s=>`<option value="${s.n}" ${s.n==sel?'selected':''}>${s.n}. ${s.name}</option>`).join('');
+const jOpts=sel=>Array.from({length:30},(_,i)=>`<option value="${i+1}" ${i+1==sel?'selected':''}>الجزء ${i+1}</option>`).join('');
+const ref=a=>`${S[a.s-1].name} (${a.a})`;
+
+/* المصحف */
+let flip=store.get('flip','v'),last=1;
+const num=n=>n.toLocaleString('ar-EG');
+function pageHTML(p){
+  const list=A.filter(a=>a.p==p),first=list[0],marks=store.get('marks',[]);
+  return `<div class="page" data-pg="${p}"><div class="ph"><span>${S[first.s-1].name}</span><span>الجزء ${num(first.j)}</span></div><div class="q">${list.map(a=>`${a.a==1?`<div class="sname">${S[a.s-1].name}</div>${a.s!=1&&a.s!=9?`<div class="bsm">${A[0].text}</div>`:''}`:''}<span data-i="${a.id}" class="${marks.includes(a.id)||a.id==target?'on':''}">${a.text} <b class="n">﴿${num(a.a)}﴾</b></span> `).join('')}</div><div class="pno">${num(p)}</div></div>`;
+}
+function mushaf(){
+  if(mview=='index')return index();
+  app.innerHTML=`<div class="row"><button id="ix">الفهرس</button><button id="ls">استماع</button><button id="fl">${flip=='v'?'تمرير لتحت':'تقليب بالجنب'}</button><button id="lk">⚙ الإعدادات</button></div>${flip=='v'&&page>1?'<button class="opt" id="up">الصفحة السابقة</button>':''}<div id="flow">${pageHTML(page)}</div>`;
+  last=page;
+  const go=p=>{page=Math.min(604,Math.max(1,p));store.set('page',page);show()};
+  drawPage(page);
+  document.body.style.setProperty('--fs',24*zoom+'px');
+  $('#ix').onclick=()=>{mview='index';show()};$('#lk').onclick=look;
+  $('#ls').onclick=()=>playSurah(A.find(a=>a.p==page).s);
+  $('#fl').onclick=()=>{flip=flip=='v'?'h':'v';store.set('flip',flip);show()};
+  const up=$('#up');if(up)up.onclick=()=>go(page-1);
+  const el=$('#flow');let x0,y0;el.style.touchAction='pan-y';
+  el.ontouchstart=e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY};
+  el.ontouchend=e=>{if(flip!='h')return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))go(page+(dx>0?1:-1))};
+  el.onclick=e=>{const s=e.target.closest('[data-i]');if(s)ayah(A[s.dataset.i])};
+}
+addEventListener('scroll',()=>{
+  if(tab!='mushaf'||mview!='page'||flip!='v'||!$('#flow'))return;
+  if(last<604&&scrollY+innerHeight>document.body.offsetHeight-700){$('#flow').insertAdjacentHTML('beforeend',pageHTML(++last));drawPage(last)}
+  let v;document.querySelectorAll('[data-pg]').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight/2)v=+e.dataset.pg});
+  if(v&&v!=page){page=v;store.set('page',page)}
+},{passive:true});
+function results(title,list){
+  dlg.innerHTML=`<h2>${title}: ${list.length}</h2>${list.slice(0,100).map(a=>`<button class="opt" data-i="${a.id}">${a.text}<br><small>${ref(a)}</small></button>`).join('')}<button onclick="dlg.close()">إغلاق</button>`;
+  dlg.onclick=e=>{const b=e.target.closest('[data-i]');if(b){dlg.close();goAyah(A[b.dataset.i])}};
+  dlg.showModal();
+}
+function ayah(a){
+  dlg.onclick=null;
+  dlg.innerHTML=`<p class="q">${a.text}</p><b>${ref(a)}</b><h3>التفسير الميسر</h3><p>${a.tf}</p>
+  <div class="row"><button id="pf" class="p">اسمع الآية</button><button id="ps1">شغّل السورة</button><button id="pfrom" class="p">أكمل من هنا</button><select id="rp">${[1,3,5,10].map(n=>`<option value="${n}">تكرار كل آية ${n}</option>`).join('')}</select></div>
+  <div class="row"><button id="bm" class="p">علامة / إلغاء</button><button id="ts">سمّع</button><button onclick="dlg.close()">إغلاق</button></div>`;
+  $('#bm').onclick=()=>{let m=store.get('marks',[]);m=m.includes(a.id)?m.filter(x=>x!=a.id):[...m,a.id];store.set('marks',m);dlg.close();show()};
+  $('#rp').value=repeat;$('#rp').onchange=e=>repeat=+e.target.value;
+  $('#pf').onclick=()=>play(a.id);$('#ps1').onclick=()=>{dlg.close();playSurah(a.s)};dlg.onclose=()=>one.pause();
+  $('#pfrom').onclick=()=>{dlg.close();playFrom(a)};
+  $('#ts').onclick=()=>{stop();dlg.close();tasmee(a)};
+  dlg.showModal();
+}
+
+/* الاختبارات */
+let rnd=Math.random;
+const pick=l=>l[Math.floor(rnd()*l.length)];
+const mix=l=>{for(let i=l.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+function fill(right,source){const set=new Set([right]);for(let i=0;i<300&&set.size<4;i++)set.add(source());return mix([...set])}
+const TYPES={next:'أكمل بالآية التالية',same:'متشابهات الآيات',word:'الكلمة الناقصة',sura:'في أي سورة؟'};
+function make(type,pool){
+  if(type=='mix')type=pick(Object.keys(TYPES));
+  if(type=='next'){
+    const c=pool.filter(a=>A[a.id+1]?.s==a.s&&same[a.plain].length==1);if(!c.length)return;
+    const a=pick(c),r=A[a.id+1].text;
+    return{t:'ما الآية التالية؟',v:a.text,r,o:fill(r,()=>pick(pool.length>8?pool:A).text),info:ref(a)};
+  }
+  if(type=='same'){
+    const c=pool.filter(a=>words(a.text).length>4&&prefix[key(a)]?.length>1);if(!c.length)return;
+    const a=pick(c),group=prefix[key(a)];
+    const rest=x=>words(x.text).slice(3).join(' '),r=rest(a);
+    const others=mix([...new Map(group.map(x=>[norm(rest(x)),rest(x)])).values()].filter(x=>norm(x)!=norm(r)));if(!others.length)return;
+    return{id:a.id,t:`أكمل الآية كما وردت في ${ref(a)}`,v:words(a.text).slice(0,3).join(' ')+' …',r,o:mix([...new Set([r,...others.slice(0,3)])]),info:'مواضع متشابهة: '+group.slice(0,8).map(ref).join('، ')};
+  }
+  const a=pick(pool),w=words(a.text);
+  if(type=='word'){
+    if(w.length<4)return;
+    const i=Math.floor(rnd()*w.length),r=w[i];w[i]='ــــــ';
+    return{t:'اختر الكلمة الناقصة',v:w.join(' '),r,o:fill(r,()=>pick(words(pick(pool).text))),info:ref(a)};
+  }
+  if(w.length<4)return;
+  if(new Set(same[a.plain].map(x=>x.s)).size>1)return;
+  const r=S[a.s-1].name;
+  return{t:'الآية دي في سورة إيه؟',v:a.text,r,o:fill(r,()=>S[Math.max(0,Math.min(113,a.s-1+Math.floor(rnd()*11)-5))].name),info:ref(a)};
+}
+function quiz(){
+  const c=store.get('cfg',{mode:'sura',from:78,to:114,juz:30,type:'same',n:10});
+  app.innerHTML=`<h2>اختبر حفظك</h2><div class="box">
+  <div class="row"><select id="mode"><option value="sura">من سورة إلى سورة</option><option value="juz">جزء معين</option></select></div>
+  <div class="row" id="rs">من<select id="from">${sOpts(c.from)}</select>إلى<select id="to">${sOpts(c.to)}</select></div>
+  <div class="row" id="rj"><select id="juz">${jOpts(c.juz)}</select></div>
+  <div class="row"><select id="type">${Object.entries({...TYPES,mix:'منوّع'}).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <select id="n">${[5,10,20,30].map(n=>`<option value="${n}">${n} أسئلة</option>`).join('')}</select></div>
+  <button class="p" id="go">ابدأ الاختبار</button></div><p>لسورة واحدة: اختارها في «من» و«إلى».</p>`;
+  ['mode','type','n'].forEach(k=>$('#'+k).value=c[k]);
+  const vis=()=>{$('#rs').hidden=$('#mode').value!='sura';$('#rj').hidden=$('#mode').value!='juz';$('#rs').style.display=$('#rs').hidden?'none':''};
+  vis();$('#mode').onchange=vis;
+  $('#go').onclick=()=>{
+    const c={};['mode','from','to','juz','type','n'].forEach(k=>c[k]=$('#'+k).value);store.set('cfg',c);
+    const lo=Math.min(c.from,c.to),hi=Math.max(c.from,c.to);
+    const pool=A.filter(a=>c.mode=='juz'?a.j==c.juz:a.s>=lo&&a.s<=hi);
+    rnd=Math.random;run(build(c.type,pool,+c.n));
+  };
+}
+function build(type,pool,n){
+  const out=[],seen=new Set();
+  for(let i=0;i<n*40&&out.length<n;i++){const q=make(type,pool);if(q)q.id??=A.find(a=>ref(a)==q.info)?.id;if(q&&q.o.length>1&&!seen.has(q.t+q.v)){seen.add(q.t+q.v);out.push(q)}}
+  return out;
+}
+function run(qs,done){
+  let i=0,score=0;const wrong=[];
+  const step=()=>{
+    if(!qs.length){app.innerHTML='<h2>مفيش أسئلة كفاية</h2><p>النطاق ده مفيهوش متشابهات بالشكل ده، وسّعه أو غيّر النوع.</p><button id="back">رجوع</button>';$('#back').onclick=show;return}
+    if(i==qs.length){
+      done?.(score);
+      app.innerHTML=`<h2>نتيجتك ${score} من ${qs.length}</h2>${wrong.map(q=>`<div class="box"><p class="q">${q.v}</p>الصح: <b class="q">${q.r}</b><br><small>${q.info}</small></div>`).join('')}<button class="p" id="back">رجوع</button>`;
+      $('#back').onclick=show;return;
+    }
+    const q=qs[i];
+    app.innerHTML=`<p>سؤال ${i+1} من ${qs.length}</p><h2>${q.t}</h2><p class="box q">${q.v}</p>${q.o.map((o,k)=>`<button class="opt q" data-k="${k}">${o}</button>`).join('')}<div id="after"></div>`;
+    let answered=false;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      const good=q.o[b.dataset.k]==q.r;
+      if(good)score++;else{b.classList.add('no');wrong.push(q);if(q.id!=null)review(q.id,false)}
+      app.querySelector(`[data-k="${q.o.indexOf(q.r)}"]`).classList.add('ok');
+      $('#after').innerHTML=`<p>${q.info}</p><button class="p" id="next">التالي</button>`;
+      $('#next').onclick=()=>{i++;step()};
+    });
+  };
+  step();
+}
+
+/* اختبار اليوم */
+function daily(){
+  const day=d=>d.toLocaleDateString('en-CA'),today=day(new Date()),h=store.get('daily',{});
+  let streak=0;const d=new Date();if(!(today in h))d.setDate(d.getDate()-1);
+  while(day(d) in h){streak++;d.setDate(d.getDate()-1)}
+  const c=store.get('cfg',{mode:'juz',juz:30});
+  app.innerHTML=`<h2>اختبار اليوم</h2><div class="box">أيام متتالية: <b>${streak}</b><br>${today in h?`نتيجة النهارده: ${h[today]} من 10`:'10 أسئلة منوعة على آخر نطاق اخترته'}</div><button class="p" id="go">${today in h?'أعد الاختبار':'ابدأ'}</button>`;
+  $('#go').onclick=()=>{
+    let seed=+today.replace(/-/g,'');rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    for(let i=0;i<5;i++)rnd();
+    const lo=Math.min(c.from,c.to),hi=Math.max(c.from,c.to);
+    const pool=A.filter(a=>c.mode=='sura'?a.s>=lo&&a.s<=hi:a.j==c.juz);
+    run(build('mix',pool,10),score=>{if(!(today in h)){h[today]=score;store.set('daily',h)}});
+  };
+}
+
+/* أحكام التجويد */
+function ahkam(){
+  const R=[
+  ['النون الساكنة والتنوين',['الإظهار: عند ء هـ ع ح غ خ.','الإدغام بغنة: عند ي ن م و. وبغير غنة: عند ل ر.','استثناء: لا إدغام إذا اجتمعا في كلمة واحدة (الدنيا، بنيان، قنوان، صنوان)، ولحفص الإظهار في (يس والقرآن) و(ن والقلم).','الإقلاب: عند ب، تُقلب ميمًا مخفاة بغنة.','الإخفاء: عند باقي الحروف (15 حرفًا) بغنة.']],
+  ['الميم الساكنة',['الإخفاء الشفوي: عند ب.','الإدغام الشفوي: عند م.','الإظهار الشفوي: عند باقي الحروف.']],
+  ['النون والميم المشددتان',['غنة بمقدار حركتين.']],
+  ['اللام في (ال)',['قمرية تُظهر عند حروف: ابغ حجك وخف عقيمه.','شمسية تُدغم عند باقي الحروف الأربعة عشر.']],
+  ['التفخيم والترقيق',['حروف الاستعلاء مفخمة دائمًا: خص ضغط قظ.','لام لفظ الجلالة تُفخم بعد فتح أو ضم، وتُرقق بعد كسر.']],
+  ['مد البدل واللين والعوض',['البدل (همز قبل حرف المد): حركتان لحفص.','اللين (واو أو ياء ساكنة بعد فتح، عند الوقف): 2 أو 4 أو 6.','العوض (الوقف على تنوين الفتح): حركتان.']],
+  ['علامات الوقف في مصحف المدينة',['مـ : الوقف اللازم.','لا : الوقف الممنوع.','ج : الوقف جائز.','صلى : الوصل أولى.','قلى : الوقف أولى.','النقاط الثلاث المكررة: تعانق الوقف، تقف على أحد الموضعين لا كليهما.']],
+  ['السكتات الواجبة لحفص (من طريق الشاطبية)',['(عوجا) أول الكهف.','(مرقدنا) يس 52.','(من راق) القيامة 27.','(بل ران) المطففين 14.']],
+  ['مخارج الحروف (17 مخرجًا في 5 مواضع)',['الجوف: حروف المد الثلاثة.','الحلق: أقصاه ء هـ، ووسطه ع ح، وأدناه غ خ.','أقصى اللسان: ق، ثم ك أسفل منها قليلًا.','وسط اللسان: ج ش ي.','حافة اللسان: ض مع الأضراس العليا، ول من أدنى الحافة إلى منتهى الطرف.','طرف اللسان: ن تحت مخرج اللام، ور قريبة منها مع ظهر الطرف.','طرف اللسان مع أصول الثنايا العليا: ط د ت.','طرف اللسان فوق الثنايا السفلى: ص ز س.','طرف اللسان مع أطراف الثنايا العليا: ظ ذ ث.','الشفتان: ف من باطن السفلى مع أطراف الثنايا العليا، وب م و من بين الشفتين.','الخيشوم: الغنة.']],
+  ['صفات الحروف',['الهمس: فحثه شخص سكت، وضده الجهر.','الشدة: أجد قط بكت، والتوسط: لن عمر، والباقي رخو.','الاستعلاء: خص ضغط قظ، وضده الاستفال.','الإطباق: ص ض ط ظ، وضده الانفتاح.','الإذلاق: فر من لب، وضده الإصمات.','صفات بلا ضد: الصفير (ص ز س)، القلقلة، اللين، الانحراف (ل ر)، التكرير (ر)، التفشي (ش)، الاستطالة (ض).']],
+  ['القلقلة',['حروفها: قطب جد، عند سكونها.','وتكون أقوى عند الوقف.']],
+  ['المدود (برواية حفص من طريق الشاطبية)',['الطبيعي: حركتان.','المتصل (همز بعده في نفس الكلمة): 4 أو 5 حركات.','المنفصل (همز في أول الكلمة التالية): 4 أو 5 حركات.','العارض للسكون: 2 أو 4 أو 6.','اللازم (سكون أصلي بعد المد): 6 حركات.']]];
+  app.innerHTML=lessons()+'<h2>ملخص أحكام التجويد</h2>'+R.map(([t,l])=>`<details class="box"><summary><b>${t}</b></summary>${l.map(x=>`<p>${x}</p>`).join('')}</details>`).join('');
+}
+/* التسميع */
+function tasmee(a){
+  const w=words(a.text);let n=0;
+  const draw=()=>{
+    app.innerHTML=`<h2>سمّع ${ref(a)}</h2><p class="box q">${w.slice(0,n).join(' ')||'…'}</p>
+    <div class="row">${n<w.length?'<button class="p" id="w">الكلمة التالية</button><button id="all">الآية كاملة</button>':'<button class="p" id="y">حفظتها</button><button id="x">محتاجة مراجعة</button>'}<button id="b">رجوع</button></div>`;
+    const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+    const next=ok=>{review(a.id,ok);A[a.id+1]?tasmee(A[a.id+1]):show()};
+    on('w',()=>{n++;draw()});on('all',()=>{n=w.length;draw()});on('y',()=>next(true));on('x',()=>next(false));on('b',show);
+  };draw();
+}
+
+/* المراجعة المتباعدة والخطة */
+const today=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return d.toLocaleDateString('en-CA')};
+function review(id,ok){
+  const r=store.get('rev',{}),lv=ok?Math.min((r[id]?.lv??0)+1,4):0;
+  r[id]={lv,due:today([1,3,7,14,30][lv])};store.set('rev',r);
+}
+const UNIT={a:['آيات',0],q:['ربع',240],h:['حزب',60],j:['جزء',30]};
+const unitOf=(x,u)=>u=='q'?x.q:u=='h'?Math.ceil(x.q/4):x.j;
+function hifz(){
+  const c={u:'a',s:78,k:5,at:null,...store.get('plan',{})},r=store.get('rev',{});
+  const due=Object.keys(r).filter(i=>r[i].due<=today()).map(i=>A[i]);
+  const start=c.at??S[c.s-1].start,f=A[start];
+  const part=!f?[]:c.u=='a'?A.slice(start,start+c.k).filter(x=>x.s==f.s):A.filter(x=>unitOf(x,c.u)==unitOf(f,c.u));
+  const item=x=>`<button class="opt q" data-i="${x.id}">${x.text}<br><small>${ref(x)}</small></button>`;
+  const from=c.u=='a'?sOpts(f?.s??c.s):Array.from({length:UNIT[c.u][1]},(_,i)=>`<option value="${i+1}" ${f&&unitOf(f,c.u)==i+1?'selected':''}>${UNIT[c.u][0]} ${i+1}</option>`).join('');
+  app.innerHTML=`<h2>خطة الحفظ</h2><div class="box"><div class="row"><select id="pu">${Object.entries(UNIT).map(([k,v])=>`<option value="${k}" ${k==c.u?'selected':''}>الورد: ${v[0]}</option>`).join('')}</select><select id="ps">${from}</select></div>
+  ${c.u=='a'?`<div class="row"><select id="pk">${[3,5,10,15].map(n=>`<option value="${n}" ${n==c.k?'selected':''}>${n} آيات</option>`).join('')}</select></div>`:''}</div>
+  <h3>الحفظ الجديد (${part.length} آية)</h3>${part.map(item).join('')||'<p>خلصت المصحف.</p>'}<button class="p" id="done">حفظت الورد ده</button>
+  <h3>مراجعة اليوم (${due.length})</h3>${due.slice(0,30).map(item).join('')||'<p>مفيش مراجعة مستحقة.</p>'}`;
+  const save=o=>{store.set('plan',{...c,...o});show()};
+  $('#pu').onchange=e=>save({u:e.target.value,at:f?.id??null});
+  $('#ps').onchange=e=>{const n=+e.target.value;save(c.u=='a'?{s:n,at:null}:{at:A.find(x=>unitOf(x,c.u)==n).id})};
+  if(c.u=='a')$('#pk').onchange=e=>save({k:+e.target.value});
+  $('#done').onclick=()=>{part.forEach(x=>review(x.id,true));if(part.length)save({at:part[part.length-1].id+1})};
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>tasmee(A[b.dataset.i]));
+}
+
+/* مقارنة المتشابهات: تلوين الكلمات المختلفة */
+function diff(x,y){
+  const a=words(x),b=words(y),p=a.map(norm),q=b.map(norm);
+  const L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=p[i]==q[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const keep=new Set();for(let i=0,j=0;i<a.length&&j<b.length;)if(p[i]==q[j]){keep.add(i);i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++;
+  return a.map((w,i)=>keep.has(i)?w:`<b style="color:var(--gold)">${w}</b>`).join(' ');
+}
+/* المزيد: متشابهات وأذكار وقبلة */
+function qiblaAngle(lat,lon){
+  const r=Math.PI/180,f=lat*r,k=21.4225*r,d=(39.8262-lon)*r;
+  return (Math.atan2(Math.sin(d),Math.cos(f)*Math.tan(k)-Math.sin(f)*Math.cos(d))/r+360)%360;
+}
+const CITY={'القاهرة':[30.04,31.24],'الإسكندرية':[31.2,29.92],'المنصورة':[31.04,31.38],'طنطا':[30.79,31],'أسيوط':[27.18,31.18],'أسوان':[24.09,32.9],'الرياض':[24.71,46.68],'دبي':[25.2,55.27],'عمّان':[31.95,35.93],'الدار البيضاء':[33.57,-7.59]};
+function more(){
+  const at=(s,a)=>A[S[s-1].start+a-1];
+  const rg=(s,a,b=a)=>Array.from({length:b-a+1},(_,i)=>[s,a+i]);
+  const G=[['للحفظ والتحصين',[[2,255],...rg(2,285,286),...rg(112,1,4),...rg(113,1,5),...rg(114,1,6)]],['للرزق',[[5,114],[28,24],...rg(71,10,12)]],['للفرج والكرب',[[21,83],[21,87],[12,86],[9,129]]],['للمغفرة والتوبة',[[7,23],[23,118],[3,16]]],['للأهل والذرية',[[3,38],[14,40],[14,41],[25,74]]],['للعلم والثبات',[[20,114],[3,8],[2,250],...rg(20,25,28)]],['خير الدنيا والآخرة',[[2,201],[18,10]]]];
+  app.innerHTML=`<h2>أذكار وأدعية قرآنية</h2>${G.map(([t,l])=>`<details class="box"><summary><b>${t}</b></summary>${l.map(([s,a])=>`<p class="q">${at(s,a).text}<br><small>${ref(at(s,a))}</small></p>`).join('')}</details>`).join('')}
+  <h2>أذكار وأدعية من السنة</h2><button class="opt" id="sn">اعرض أقسام الأذكار والأدعية (موسوعة الأحاديث)</button><h2>القبلة</h2><div class="box"><button class="p" id="qb">حدد موقعي</button><select id="qc"><option value="">أو اختار مدينتك</option>${Object.keys(CITY).map(c=>`<option>${c}</option>`).join('')}</select><p id="qo"></p><p id="hd"></p></div>`;
+  $('#sn').onclick=()=>{tab='hadith';show();hview('categories/list/?language=ar',d=>{app.innerHTML='<h2>الأذكار والأدعية</h2>'+d.filter(c=>/ذكر|أذكار|دعاء|أدعية/.test(c.title)).map(c=>`<button class="opt" data-c="${+c.id}">${esc(c.title)}</button>`).join('');app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>hlist(b.dataset.c,1))})};
+  $('#qc').onchange=e=>{const c=CITY[e.target.value];if(c)$('#qo').textContent=`القبلة على زاوية ${qiblaAngle(...c).toFixed(0)}° من الشمال مع عقارب الساعة.`};
+  $('#qb').onclick=()=>{
+    const fail=()=>$('#qo').textContent='تعذر تحديد الموقع. فعّل الموقع وافتح التطبيق من رابط https.';
+    if(!navigator.geolocation)return fail();
+    navigator.geolocation.getCurrentPosition(p=>{
+      const q=qiblaAngle(p.coords.latitude,p.coords.longitude);
+      $('#qo').textContent=`القبلة على زاوية ${q.toFixed(0)}° من الشمال مع عقارب الساعة.`;
+      window.ondeviceorientationabsolute=e=>{const o=$('#hd');if(o&&e.alpha!=null){const h=(360-e.alpha)%360,d=((q-h+540)%360)-180;o.textContent=Math.abs(d)<5?'أنت متجه للقبلة تقريبًا':`لف ${Math.abs(d).toFixed(0)}° ${d>0?'يمين':'شمال'}`}};
+    },fail);
+  };
+}
+
+/* الأحاديث من موسوعة الأحاديث النبوية HadeethEnc.com، تُعرض كما هي */
+const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+async function api(path){
+  const k='h:'+path;let d;try{d=await db()}catch(e){}
+  try{const r=await fetch('https://hadeethenc.com/api/v1/'+path);if(!r.ok)throw 0;const j=await r.json();if(d)d.transaction('s','readwrite').objectStore('s').put(j,k);return j}
+  catch(e){const c=d&&await new Promise(res=>{const r=d.transaction('s').objectStore('s').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res()});if(c)return c;throw e}
+}
+async function hview(path,render){
+  app.innerHTML='<p>جاري التحميل…</p>';
+  try{const d=await api(path);if(tab!='hadith')return;render(d);scrollTo(0,0)}
+  catch(e){if(tab!='hadith')return;app.innerHTML='<p>التحميل ما تمش. اتأكد من الإنترنت.</p><button id="hb">رجوع</button>';$('#hb').onclick=hadith}
+}
+const credit='<p><small>المصدر: موسوعة الأحاديث النبوية HadeethEnc.com</small></p>';
+function hadith(){
+  hview('categories/roots/?language=ar',d=>{
+    app.innerHTML='<h2>الأحاديث والسيرة والفقه</h2>'+d.map(c=>`<button class="opt" data-c="${+c.id}">${esc(c.title)} (${esc(c.hadeeths_count)})</button>`).join('')+credit;
+    app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>hlist(b.dataset.c,1));
+  });
+}
+function hlist(cat,pg){
+  hview(`hadeeths/list/?language=ar&category_id=${cat}&page=${pg}&per_page=20`,d=>{
+    const last=+d.meta.last_page;
+    app.innerHTML='<button id="hb">الأقسام</button>'+d.data.map(x=>`<button class="opt" data-h="${+x.id}">${esc(x.title)}</button>`).join('')+`<div class="row">${pg>1?'<button id="hp">السابق</button>':''}<span>${pg} من ${last}</span>${pg<last?'<button id="hn">التالي</button>':''}</div>`;
+    $('#hb').onclick=hadith;
+    if(pg>1)$('#hp').onclick=()=>hlist(cat,pg-1);
+    if(pg<last)$('#hn').onclick=()=>hlist(cat,pg+1);
+    app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hone(b.dataset.h,cat,pg));
+  });
+}
+function hone(id,cat,pg){
+  hview(`hadeeths/one/?language=ar&id=${id}`,x=>{
+    app.innerHTML=`<button id="hb">رجوع</button><div class="box"><p style="font-size:1.2em">${esc(x.hadeeth)}</p><p><b>${esc(x.grade)}</b> - ${esc(x.attribution)}</p></div><h3>الشرح</h3><p style="white-space:pre-line">${esc(x.explanation)}</p>${x.hints?.length?'<h3>من فوائد الحديث</h3><ul>'+x.hints.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}${credit}`;
+    $('#hb').onclick=()=>hlist(cat,pg);
+  });
+}
+
+/* التلاوة: السورة ملف واحد متصل */
+let cur=null,repeat=1,rate=1,reciters=[],left=0;
+const full=$('#full'),one=new Audio(),IDLE='اضغط تشغيل لتبدأ السورة';
+const pad3=n=>String(n).padStart(3,'0'),mmss=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const srcOf=n=>{const r=$('#pr').value;return r?r+pad3(n)+'.mp3':`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${n}.mp3`};
+function playSurah(n){
+  tm=null;
+  one.pause();cur=n;setTimeout(bar);full.src=srcOf(n);full.playbackRate=full.defaultPlaybackRate=rate;full.play()?.catch(()=>{});
+  $('#pn').textContent=S[n-1].name;
+  if(typeof MediaMetadata!='undefined'&&navigator.mediaSession){
+    navigator.mediaSession.metadata=new MediaMetadata({title:S[n-1].name,artist:'رفيق القرآن'});
+    navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));
+  }
+}
+const pageSura=()=>A.find(a=>a.p==page).s;
+function step(d){const n=cur==null?pageSura():cur+d;if(S[n-1])playSurah(n)}
+function stop(){setTimeout(bar);full.pause();one.pause();cur=null;$('#pp').textContent='▶';$('#pn').textContent=IDLE;$('#sk').value=0}
+function play(id){ /* آية واحدة للحفظ، بعدد مرات التكرار */
+  full.pause();left=repeat;
+  const r='ar.alafasy';one.src=`https://cdn.islamic.network/quran/audio/128/${r}/${A[id].g}.mp3`;one.play()?.catch(()=>{});
+}
+one.onended=()=>{if(--left>0)one.play()};
+full.onplay=()=>$('#pp').textContent='⏸';full.onpause=()=>$('#pp').textContent='▶';
+full.onended=()=>{if(cur<114)playSurah(cur+1);else stop()};
+full.onerror=()=>{$('#pn').textContent='الملف ما اشتغلش، اتأكد من الإنترنت أو غيّر القارئ'};
+full.ontimeupdate=()=>{$('#t1').textContent=mmss(full.currentTime);$('#t2').textContent=mmss(full.duration);if(full.duration)$('#sk').value=full.currentTime/full.duration*1000};
+$('#sk').oninput=e=>{if(full.duration)full.currentTime=e.target.value/1000*full.duration};
+$('#pp').onclick=()=>{if(cur==null)playSurah(pageSura());else if(full.paused)full.play();else full.pause()};
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+$('#fw').onclick=()=>full.currentTime+=10;$('#bw').onclick=()=>full.currentTime-=10;
+$('#px').onclick=stop;
+$('#sp').onclick=()=>{const L=[1,1.25,1.5,0.75];rate=L[(L.indexOf(rate)+1)%4];full.playbackRate=rate;$('#sp').textContent=rate+'×'};
+$('#pr').onchange=e=>{store.set('rs',e.target.value);if(cur!=null)playSurah(cur)};
+function chooser(){
+  const g={'حفص عن عاصم':[['','العفاسي']]};reciters.forEach(([u,n,r])=>(g[r]??=[]).push([u,n]));
+  dlg.onclick=null;
+  dlg.innerHTML=`<h2>اختار الرواية ثم الشيخ</h2>${Object.entries(g).map(([r,l])=>`<details class="box"><summary><b>${r}</b> (${l.length})</summary>${l.map(([u,n])=>`<button class="opt ${u==$('#pr').value?'p':''}" data-u="${u}">${n}</button>`).join('')}</details>`).join('')}<button id="ok">إغلاق</button>`;
+  dlg.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{$('#pr').value=b.dataset.u;$('#pr').onchange({target:$('#pr')});$('#rb').textContent=b.textContent;dlg.close()});
+  $('#ok').onclick=()=>dlg.close();dlg.showModal();
+}
+$('#rb').onclick=chooser;
+/* قائمة القراء (مصاحف كاملة برواية حفص) من mp3quran.net */
+fetch('https://www.mp3quran.net/api/v3/reciters?language=ar').then(r=>r.json()).then(d=>{
+  reciters=d.reciters.flatMap(r=>{const x=r.moshaf.find(m=>+m.surah_total==114&&m.name.includes('مرتل'));return r.moshaf.filter(m=>+m.surah_total==114).map(m=>[m.server,r.name,m.name.split(' - ')[0].trim()])});
+  $('#pr').innerHTML='<option value="">العفاسي</option>'+reciters.map(([u,n])=>`<option value="${u}">${n}</option>`).join('');
+  $('#pr').value=store.get('rs','');
+  $('#rb').textContent=reciters.find(x=>x[0]==$('#pr').value)?.[1]??'العفاسي';
+}).catch(()=>{});
+
+/* المتشابهات: كل عبارة متكررة في مجموعة مستقلة */
+let grams,sim=2,letter='';
+const toks=a=>words(a.text).map(norm);
+function groups(s){
+  if(!grams){grams={};A.forEach(a=>{const w=toks(a);for(let i=0;i+3<=w.length;i++)(grams[w.slice(i,i+3).join(' ')]??=new Set).add(a.id)})}
+  const found=new Map();
+  A.filter(a=>a.s==s).forEach(a=>{
+    const w=toks(a);let run=null;
+    for(let i=0;i+3<=w.length;i++){
+      const ids=grams[w.slice(i,i+3).join(' ')];
+      if(ids.size<2){run=null;continue}
+      const sig=[...ids].join();
+      if(run&&run.sig==sig&&run.end==i+1){run.w.push(w[i+2]);run.end++}
+      else{run={sig,end:i+2,w:w.slice(i,i+3),a,i};const old=found.get(sig);if(old)run.kept=old;else found.set(sig,run)}
+    }
+  });
+  return [...found.values()].map(g=>({ids:g.sig.split(',').map(Number),w:g.w,label:words(g.a.text).slice(g.i,g.i+g.w.length).join(' ')}));
+}
+function mark(a,w){
+  const t=toks(a),o=words(a.text),on=new Set();
+  for(let i=0;i+w.length<=t.length;i++)if(w.every((x,k)=>t[i+k]==x))w.forEach((_,k)=>on.add(i+k));
+  return o.map((x,i)=>on.has(i)?`<b style="color:var(--gold)">${x}</b>`:x).join(' ');
+}
+function similar(){
+  const list=groups(sim).sort((a,b)=>a.w.join(' ').localeCompare(b.w.join(' '),'ar'));
+  const letters=[...new Set(list.map(g=>g.w[0][0]))];if(!letters.includes(letter))letter=letters[0];
+  app.innerHTML=`<div class="row"><input id="sq" placeholder="ابحث بكلمة أو جزء من آية"></div><div class="row"><select id="cs">${sOpts(sim)}</select></div><div class="chips">${letters.map(l=>`<button data-l="${l}" class="${l==letter?'p':''}">${l=='ا'?'أ':l}</button>`).join('')}</div>
+  <p>${list.length?'اختار الحرف اللي بتبدأ بيه العبارة.':'مفيش عبارات متكررة.'}</p>${list.map((g,i)=>g.w[0][0]!=letter?'':`<button class="opt" data-g="${i}"><span class="q">${g.label}</span><br><small>${g.ids.length} مواضع</small></button>`).join('')}`;
+  $('#sq').onchange=e=>{const q=norm(e.target.value);if(!q)return;const m=A.filter(a=>a.plain.includes(q));
+    app.innerHTML=`<button id="gb">رجوع</button><p>${m.length} موضع${m.length>100?' (أول 100)':''}</p>${m.slice(0,100).map(a=>`<div class="box"><p class="q">${a.text}</p><small>${ref(a)}، صفحة ${a.p}</small><br><button data-r="${a.id}">متشابهاتها</button><div></div></div>`).join('')}`;
+    $('#gb').onclick=similar;
+    app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const a=A[b.dataset.r],g=groups(a.s).filter(g=>g.ids.includes(a.id));b.nextElementSibling.innerHTML=g.map(g=>`<p><b>${g.label}</b><br><small>${g.ids.map(i=>ref(A[i])).join('، ')}</small></p>`).join('')||'<p>مفيش عبارة متكررة.</p>'})};
+  $('#cs').onchange=e=>{sim=+e.target.value;letter='';show()};
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{letter=b.dataset.l;similar()});
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
+    const g=list[b.dataset.g],y=scrollY;
+    app.innerHTML=`<button id="gb">كل المجموعات</button>${g.ids.map(i=>`<div class="box"><p class="q">${mark(A[i],g.w)}</p><small>${ref(A[i])}</small></div>`).join('')}`;
+    scrollTo(0,0);$('#gb').onclick=()=>{similar();scrollTo(0,y)};
+  });
+}
+function theme(t){document.documentElement.dataset.theme=t;store.set('theme',t)}
+theme(store.get('theme',''));document.documentElement.dataset.m=store.get('frame','');
+
+/* الروايات: نصوص وخطوط مجمع الملك فهد */
+const RW=[['hafs',18,'حفص عن عاصم'],['shouba',8,'شعبة عن عاصم'],['warsh',10,'ورش عن نافع'],['qaloon',10,'قالون عن نافع'],['doori',9,'الدوري عن أبي عمرو'],['soosi',9,'السوسي عن أبي عمرو'],['bazzi',7,'البزي عن ابن كثير'],['qumbul',7,'قنبل عن ابن كثير']];
+const REPO='gh/thetruetruth/quran-data-kfgqpc@main';let rw=1,rs=1;
+async function rwData(k){
+  let d;try{d=await db()}catch(e){}
+  if(d){const c=await new Promise(res=>{const r=d.transaction('s').objectStore('s').get('rw:'+k);r.onsuccess=()=>res(r.result);r.onerror=()=>res()});if(c)return c}
+  for(const n of [RW[rw][1],String(RW[rw][1]).padStart(2,'0')]){
+    try{const r=await fetch(`https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/${k}/data/${k}Data_v${n}.json`);if(r.ok){const j=await r.json();if(j[0]?.aya_text){if(d)d.transaction('s','readwrite').objectStore('s').put(j,'rw:'+k);return j}}}catch(e){}
+  }
+  const list=await(await fetch(`https://api.github.com/repos/thetruetruth/quran-data-kfgqpc/contents/${k}/data`)).json();
+  const f=list.find(f=>f.name.toLowerCase().endsWith('.json'));
+  const data=await(await fetch(f.download_url)).json();
+  if(!data[0]?.aya_text)throw 0;
+  if(d)d.transaction('s','readwrite').objectStore('s').put(data,'rw:'+k);
+  return data;
+}
+async function riwaya(){
+  const [k,v,name]=RW[rw];
+  app.innerHTML=`<div class="row"><select id="rr">${RW.map((r,i)=>`<option value="${i}" ${i==rw?'selected':''}>${r[2]}</option>`).join('')}</select><select id="ru">${sOpts(rs)}</select><button id="rset">⚙</button></div><div id="rt">جاري التحميل…</div>`;
+  $('#rset').onclick=look;$('#rr').onchange=e=>{rw=+e.target.value;riwaya()};$('#ru').onchange=e=>{rs=+e.target.value;riwaya()};
+  try{
+    const data=await rwData(k),font=new FontFace(k,`url(https://cdn.jsdelivr.net/${REPO}/${k}/font/${k}.${v}.woff2), url(https://raw.githubusercontent.com/thetruetruth/quran-data-kfgqpc/main/${k}/font/${k}.${v}.woff2)`);
+    document.fonts.add(await font.load());
+    if(tab!='riwaya'||RW[rw][0]!=k)return;
+    $('#rt').innerHTML=`<div class="page"><div class="sname">${S[rs-1].name}</div><div class="q" style="font-family:${k}">${data.filter(a=>+a.sura_no==rs).map(a=>a.aya_text).join(' ')}</div><div class="pno">${name}</div></div>`;
+  }catch(e){if(tab=='riwaya')$('#rt').textContent='تعذر تحميل الرواية دي. اتأكد من الإنترنت وحاول تاني.'}
+}
+
+/* نفس سطور مصحف المدينة 1441هـ (خط QCF4، مجمع الملك فهد). بيانات quran-qcf4 */
+const QC='https://cdn.jsdelivr.net/npm/quran-qcf4@1.1.0/',fonts={};
+async function idb(k,v){
+  let d;try{d=await db()}catch(e){return}
+  return new Promise(res=>{const s=d.transaction('s',v===undefined?'readonly':'readwrite').objectStore('s'),r=v===undefined?s.get(k):s.put(v,k);r.onsuccess=()=>res(r.result);r.onerror=()=>res()});
+}
+const qfont=n=>fonts[n]??=(async()=>{
+  let b=await idb('f:'+n);
+  if(!b){const r=await fetch(`${QC}fonts-woff2/${n}${n.includes('QBSML')?'':'_W'}.woff2`);if(!r.ok)throw 0;b=await r.arrayBuffer();await idb('f:'+n,b)}
+  const f=new FontFace(n,b);await f.load();document.fonts.add(f);
+})().catch(e=>{delete fonts[n];throw e});
+async function pageData(p){
+  const k='qc:'+p;let d;try{d=await db()}catch(e){}
+  if(d){const c=await new Promise(res=>{const r=d.transaction('s').objectStore('s').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res()});if(c)return c}
+  const r=await fetch(QC+'pages/'+pad3(p)+'.json');if(!r.ok)throw 0;const j=await r.json();
+  if(d)d.transaction('s','readwrite').objectStore('s').put(j,k);return j;
+}
+async function drawPage(p){
+  const box=()=>app.querySelector(`[data-pg="${p}"] .q`);
+  try{
+    const j=await pageData(p),names=new Set(j.lines.flatMap(l=>l.words.map(w=>w.font||j.font)));
+    await Promise.all([...names].map(qfont));
+    const el=box();if(!el)return;const marks=store.get('marks',[]);
+    el.style.cssText='font-size:30px;line-height:1.9;direction:rtl';
+    el.innerHTML=j.lines.map(l=>`<div class="ln">${l.words.map(w=>{
+      let attr='';if(w.verse_key){const [s,a]=w.verse_key.split(':').map(Number),id=S[s-1].start+a-1;attr=`data-i="${id}" class="${marks.includes(id)||id==target?'on':''}"`}
+      return `<span ${attr} style="font-family:${w.font||j.font}">${w.char}</span>`}).join('')}</div>`).join('');
+    const widest=Math.max(...[...el.children].map(x=>[...x.children].reduce((t,s)=>t+s.getBoundingClientRect().width,0)));
+    if(widest){el.dataset.base=30*el.clientWidth/widest*0.94;sizeQ(el)}
+    if(target!=null)el.querySelector(`[data-i="${target}"]`)?.scrollIntoView({block:'center'});
+  }catch(e){const el=box();if(el&&!el.querySelector('.ln'))el.insertAdjacentHTML('beforebegin','<p style="text-align:center;font-size:13px">تعذر تحميل صفحة المصحف المطابقة، وده عرض نصي مؤقت.</p>')}
+}
+
+function lessons(){
+  const ex=(w,s,a)=>{const x=A[S[s-1].start+a-1];return `<div class="box"><b>${w}</b><p class="q">${x.text}</p><small>${ref(x)}</small></div>`};
+  const L=[['الإظهار الحلقي','لو جه بعد النون الساكنة أو التنوين حرف من ء هـ ع ح غ خ، تنطق النون واضحة من مخرجها من غير سكت ولا زيادة غنة. السبب بُعد مخرج النون عن الحلق.',ex('أنعمت',1,7)],
+  ['الإدغام','تدخل النون في الحرف التالي فيصيروا حرفًا مشددًا. مع (ي ن م و) بغنة حركتين، ومع (ل ر) من غير غنة. ولازم يكونوا في كلمتين.',ex('من يقول',2,8)+ex('من ربهم',2,5)],
+  ['الإقلاب','لو جه بعدها باء، تتقلب ميم مخفاة بغنة، من غير ما تضغط على الشفتين.',ex('من بعد',2,27)],
+  ['الإخفاء الحقيقي','مع باقي الحروف (15): نطق بين الإظهار والإدغام من غير تشديد، مع غنة، واللسان يستعد لمخرج الحرف التالي.',ex('أنفسهم',2,9)],
+  ['أحكام الميم الساكنة','قبل الباء إخفاء شفوي، وقبل الميم إدغام، وقبل باقي الحروف إظهار، وخصوصًا عند الواو والفاء.',ex('ترميهم بحجارة',105,4)+ex('الحمد',1,2)],
+  ['القلقلة','حروف (قطب جد) لما تكون ساكنة يحصل لها نبرة عند النطق، وتظهر أكتر عند الوقف.',ex('الفلق',113,1)],
+  ['المدود','المتصل: همز بعد المد في نفس الكلمة. المنفصل: الهمز في أول الكلمة اللي بعدها. اللازم: سكون أصلي بعد المد ويتمد 6 حركات.',ex('جاء (متصل)',110,1)+ex('إنا أعطيناك (منفصل)',108,1)+ex('الضالين (لازم)',1,7)]];
+  return '<h2>دروس بالشرح والأمثلة</h2>'+L.map(([t,d,e])=>`<details class="box"><summary><b>${t}</b></summary><p>${d}</p>${e}</details>`).join('');
+}
+const STORIES={'قصص الأنبياء':[['آدم',2,30,39],['نوح',11,25,49],['هود',11,50,60],['صالح',11,61,68],['إبراهيم',21,51,73],['لوط',11,77,83],['يوسف',12,4,101],['أيوب',21,83,84],['موسى',28,3,43],['سليمان',27,15,44],['يونس',37,139,148],['زكريا ويحيى ومريم وعيسى',19,2,36]],
+  'من أحداث السيرة':[['غزوة بدر (2 هـ)',8,5,19],['غزوة أحد (3 هـ)',3,121,175],['غزوة الأحزاب (5 هـ)',33,9,27],['صلح الحديبية (6 هـ)',48,18,27],['غزوة حنين (8 هـ)',9,25,27],['غزوة تبوك (9 هـ)',9,38,59]]};
+function stories(){
+  app.innerHTML=`<h2>حكايات</h2><div class="menu">${TALES.map((t,i)=>`<button data-tl="${i}"><b>${t[0]}</b><small>${t[1]}</small></button>`).join('')}</div>`+history_()+Object.entries(STORIES).map(([g,l])=>`<h2>${g}</h2><div class="menu">${l.map(x=>`<button data-st="${x.slice(1)}">${x[0]}</button>`).join('')}</div>`).join('');
+  app.querySelectorAll('[data-tl]').forEach(b=>b.onclick=()=>tale(+b.dataset.tl));
+  $('#vf').onchange=e=>{const f=e.target.files[0];if(f){$('#vv').src=URL.createObjectURL(f);$('#vv').hidden=false}};
+  app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const [s,f,t]=b.dataset.st.split(',').map(Number);
+    app.innerHTML=`<button id="bk">رجوع</button><h2>${b.textContent}</h2>${A.slice(S[s-1].start+f-1,S[s-1].start+t).map(a=>`<div class="box"><p class="q">${a.text}</p><small>${ref(a)}</small><details><summary>التفسير الميسر</summary>${a.tf}</details></div>`).join('')}`;
+    scrollTo(0,0);$('#bk').onclick=show});
+}
+
+const HISTORY=[['البعثة (610م)','نزل الوحي على النبي ﷺ في غار حراء، وبدأت الدعوة في مكة.'],['الهجرة (1 هـ / 622م)','الهجرة إلى المدينة وقيام الدولة، وبها يبدأ التقويم الهجري.'],['الخلفاء الراشدون (11 - 40 هـ)','أبو بكر وعمر وعثمان وعلي رضي الله عنهم. جُمع القرآن، واتسعت الدولة إلى الشام والعراق ومصر وفارس.'],['الدولة الأموية (41 - 132 هـ)','عاصمتها دمشق، ووصلت من السند إلى الأندلس.'],['الأندلس (92 - 897 هـ)','من فتح طارق بن زياد إلى سقوط غرناطة (1492م).'],['الدولة العباسية (132 - 656 هـ)','عاصمتها بغداد، وازدهرت فيها العلوم، وانتهت بدخول المغول.'],['حطين وعين جالوت','انتصر صلاح الدين في حطين (583 هـ)، وانتصر المماليك على المغول في عين جالوت (658 هـ).'],['الدولة العثمانية (نحو 699 - 1342 هـ)','فتحت القسطنطينية (857 هـ / 1453م)، واستمرت حتى القرن العشرين.']];
+function history_(){
+  return '<h2>محطات من التاريخ الإسلامي</h2>'+HISTORY.map(([t,d])=>`<details class="box"><summary><b>${t}</b></summary><p>${d}</p></details>`).join('')+'<h2>فيديو من موبايلك</h2><input type="file" id="vf" accept="video/*"><video id="vv" controls hidden style="width:100%"></video>';
+}
+
+/* حكايات بأسلوب قصصي، معتمدة على ما ورد في القرآن */
+const TALES=[
+['يوسف: من البئر إلى خزائن مصر','سورة يوسف',['بدأت الحكاية برؤيا صغيرة: أحد عشر كوكبًا والشمس والقمر يسجدون لطفل. خاف عليه أبوه يعقوب، ونصحه ألا يقص الرؤيا على إخوته.','لكن الغيرة كانت قد سبقت. أخذوه معهم، وألقوه في بئر مظلمة، ثم رجعوا عشاءً يبكون بقميص عليه دم كذب. لم يصدقهم الأب، واختار الصبر الجميل.','مرت قافلة فأخرجته، وبيع في مصر بثمن بخس. وفي بيت العزيز كبر، وجاءه امتحان أصعب من البئر، فاستعصم. ودخل السجن مظلومًا، وظل يدعو إلى الله خلف الأبواب المغلقة.','ثم رأى الملك سبع بقرات سمان يأكلهن سبع عجاف. عجز الملأ، وتذكر صاحب السجن يوسف. فسر الرؤيا ووضع خطة للنجاة من المجاعة، وظهرت براءته، وصار على خزائن الأرض.','وجاء الإخوة يطلبون الطعام ولا يعرفونه. ولما عرفهم بنفسه لم ينتقم، بل عفا. وأرسل قميصه فارتد إلى أبيه بصره، وتحققت الرؤيا.']],
+['موسى: طفل في اليم','القصص وطه والشعراء',['كان فرعون يذبح أبناء بني إسرائيل، فأوحى الله إلى أم موسى أن ترضعه، فإذا خافت عليه ألقته في اليم، ووعدها برده.','التقطه آل فرعون أنفسهم! وحرم الله عليه المراضع حتى عاد إلى حضن أمه لتقر عينها.','كبر، ووكز رجلًا فمات دون أن يقصد قتله، فاستغفر ربه، ثم خرج خائفًا إلى مدين. هناك سقى لامرأتين، وجلس في الظل يسأل ربه الخير، فجاءه الأمان والزواج والعمل.','وفي طريق العودة رأى نارًا، فكلمه ربه، وأرسله إلى فرعون ومعه أخوه هارون. ألقى عصاه فإذا هي ثعبان مبين، وآمن السحرة رغم التهديد.','خرج بقومه ليلًا، فصار البحر أمامهم وفرعون خلفهم. قالوا: أُدركنا. فكان جوابه جواب الواثق بأن ربه معه. ضرب البحر بعصاه فانفلق، ونجوا، وغرق الطغيان.']],
+['إبراهيم: النار التي صارت بردًا','الأنبياء والصافات وإبراهيم',['وقف فتى وحده أمام قوم يعبدون التماثيل، يسألهم: ماذا تنفعكم؟ ثم كسر الأصنام إلا كبيرها، ليراجعوا عقولهم.','غلبتهم الحجة فلجأوا إلى النار. لكن الله أمرها أن تكون بردًا وسلامًا عليه.','وتتابعت الابتلاءات: ترك أهله بواد غير ذي زرع عند البيت المحرم، ثم رأى في المنام أنه يذبح ابنه. قال الابن: افعل ما تؤمر. فلما استسلما فداه الله بذبح عظيم.','ثم رفع الأب وابنه إسماعيل قواعد البيت، وهما يدعوان الله أن يتقبل منهما.']],
+['نوح: سفينة على اليابسة','هود ونوح والعنكبوت',['لبث في قومه ألف سنة إلا خمسين عامًا، يدعوهم ليلًا ونهارًا، سرًا وجهارًا، فلا يزيدهم ذلك إلا فرارًا.','أمره الله أن يصنع الفلك، فكانوا يمرون به ويسخرون. ثم جاء الأمر، وفار التنور، وركب المؤمنون.','نادى ابنه: اركب معنا. فظن الابن أن الجبل يعصمه، وحال بينهما الموج. ثم غيض الماء، واستوت السفينة على الجودي.']],
+['بدر: يوم الفرقان','آل عمران والأنفال، 17 رمضان 2 هـ',['خرج المسلمون يريدون قافلة قريش، فإذا بهم أمام جيش. كانوا نحو ثلاثمئة وبضعة عشر، وعدوهم نحو الألف.','استشار النبي ﷺ أصحابه، فأعلنوا ثباتهم. وبات يدعو ربه ويلح في الدعاء، ونزل المطر يطهرهم ويثبت أقدامهم.','وأمدهم الله بالملائكة، فانتصرت القلة المؤمنة، وسماه القرآن يوم الفرقان.']]];
+function tale(i){
+  const [t,src,ps]=TALES[i];
+  app.innerHTML=`<button id="bk">رجوع</button><article class="page" style="padding:30px 26px;margin-top:12px"><div class="sname">${t}</div>${ps.map(p=>`<p style="font:21px/2.2 'Amiri Quran',serif;text-align:justify;text-indent:1.5em">${p}</p>`).join('<div style="text-align:center;color:var(--gold)">۞</div>')}<div class="pno">المرجع: ${src}</div></article>`;
+  $('#bk').onclick=show;scrollTo(0,0);
+}
+
+/* قصص أطول */
+TALES.unshift(['سيرة محمد ﷺ','من المولد إلى الوفاة',[
+'<b>المولد والنشأة.</b> وُلد ﷺ في مكة يوم الاثنين من عام الفيل، نحو سنة 571م، ومات أبوه عبد الله قبل مولده. أرضعته حليمة السعدية في البادية، وماتت أمه آمنة وهو في السادسة، فكفله جده عبد المطلب، ثم عمه أبو طالب.',
+'<b>الشباب.</b> رعى الغنم، وسافر في التجارة، وعُرف بين قومه بالصادق الأمين. تزوج خديجة رضي الله عنها وهو في الخامسة والعشرين. ولما اختلفت قريش فيمن يضع الحجر الأسود، وضعه في ثوب ورفعوه معًا، فانتهى النزاع.',
+'<b>الوحي.</b> في الأربعين كان يتعبد في غار حراء، فجاءه جبريل بأول ما نزل من سورة العلق. رجع يرتجف، فثبتته خديجة. دعا سرًا ثلاث سنين، فآمنت خديجة وأبو بكر وعلي وزيد.',
+'<b>الصبر في مكة.</b> لما جهر بالدعوة اشتد الأذى، فهاجر بعض أصحابه إلى الحبشة، وحوصر بنو هاشم في الشِّعب. وفي العام العاشر مات أبو طالب وخديجة، وخرج إلى الطائف فآذوه، فدعا ولم ينتقم. ثم كانت رحلة الإسراء والمعراج، وفيها فُرضت الصلاة.',
+'<b>الهجرة.</b> بايعه أهل يثرب عند العقبة، فهاجر مع أبي بكر، واختبآ في غار ثور. وفي المدينة بنى المسجد، وآخى بين المهاجرين والأنصار، ووضع عهدًا ينظم حياة أهلها.',
+'<b>سنوات الجهاد.</b> بدر في السنة الثانية، وأحد في الثالثة، والأحزاب في الخامسة، ثم صلح الحديبية في السادسة، فراسل الملوك. وفي السابعة خيبر، وفي الثامنة مؤتة ثم فتح مكة، فعفا عن أهلها، ثم حنين. وفي التاسعة تبوك، وتتابعت الوفود.',
+'<b>الوداع والوفاة.</b> حج في السنة العاشرة حجة الوداع، وأوصى بالنساء، وحرّم الدماء والأموال بغير حق. ثم مرض، واستأذن أن يُمرَّض في بيت عائشة، وتوفي يوم الاثنين في ربيع الأول سنة 11 هـ عن ثلاث وستين سنة، ودُفن في حجرتها. وقال أبو بكر للناس إن من كان يعبد الله فإن الله حي لا يموت.']]);
+TALES.push(
+['آدم: أول الحكاية','البقرة والأعراف وطه',['خلقه الله من طين ونفخ فيه من روحه، وعلمه الأسماء كلها، وأمر الملائكة بالسجود له فسجدوا، إلا إبليس استكبر.','سكن الجنة مع زوجه، ونُهيا عن شجرة واحدة. وسوس لهما الشيطان فأكلا، ثم لم يكابرا، بل اعترفا بظلمهما، فتاب الله عليهما، وأهبطهما إلى الأرض ومعهما وعد بالهدى.']],
+['عيسى: الآية وأمه','آل عمران ومريم والمائدة والنساء',['نشأت مريم عابدة في كفالة زكريا. بشرها الملك بولد من غير أب، فولدته عند جذع النخلة.','عادت به إلى قومها فاتهموها، فأشارت إليه، فتكلم في المهد: إنه عبد الله ونبيه.','دعا إلى عبادة الله وحده، وأبرأ الأكمه والأبرص وأحيا الموتى بإذن الله، ونصره الحواريون.','أراد أعداؤه قتله، فما قتلوه وما صلبوه، بل رفعه الله إليه. وأخبرت السنة الصحيحة بنزوله آخر الزمان.']],
+['هود وعاد','الأعراف وهود والحاقة',['كانت عاد قوية البنيان، فاغترت بقوتها. دعاهم أخوهم هود إلى الله فاتهموه بالسفه.','فجاءتهم ريح عاتية سبع ليال وثمانية أيام، ونجا هود والمؤمنون.']],
+['صالح والناقة','الأعراف وهود والشمس',['نحت قوم ثمود بيوتهم في الجبال، وطلبوا من صالح آية، فكانت الناقة، لها يوم تشرب فيه ولهم يوم.','عقروها، فأمهلهم ثلاثة أيام، ثم أخذتهم الصيحة، ونجا صالح ومن آمن.']],
+['لوط','هود والحجر والعنكبوت',['دعا قومه إلى ترك الفاحشة فهددوه بالإخراج. جاءته الملائكة ضيوفًا فضاق بهم خوفًا عليهم.','طمأنوه، وأمروه بالخروج ليلًا بأهله. نجا المؤمنون، وهلكت امرأته مع الهالكين، وقُلبت القرية.']],
+['يونس في بطن الحوت','يونس والأنبياء والصافات',['ترك قومه مغاضبًا، وركب سفينة مثقلة، فوقعت عليه القرعة، فالتقمه الحوت.','في الظلمات سبّح واعترف، فنجاه الله، وأنبت عليه شجرة من يقطين. ثم أرسله إلى مئة ألف أو يزيدون فآمنوا.']],
+['أيوب الصابر','الأنبياء وص',['ابتلي في بدنه وأهله فطال البلاء، وما زاد على أن دعا ربه بأدب.','أمره أن يضرب الأرض برجله، فنبع ماء اغتسل منه وشرب، فشفي، ورد الله إليه أهله ومثلهم معهم.']],
+['داود','البقرة وسبأ وص',['قتل جالوت وهو في جيش طالوت، ثم آتاه الله الملك والحكمة والزبور.','سبحت معه الجبال والطير، وألان له الحديد فصنع الدروع، وكان يأكل من عمل يده، ويصوم يومًا ويفطر يومًا.']],
+['سليمان','النمل وسبأ وص',['ورث داود، وسُخرت له الريح والجن، وعُلّم منطق الطير، وتبسم من قول نملة.','جاءه الهدهد بخبر ملكة سبأ، فدعاها بكتاب، وانتهت بإسلامها لله رب العالمين.','ومات متكئًا على عصاه، فلم تعلم الجن حتى أكلت دابة الأرض العصا.']]);
+
+TALES.push(
+['إسماعيل','البقرة وإبراهيم ومريم',['تركه أبوه مع أمه هاجر بواد لا زرع فيه، فسعت تطلب الماء، ففجر الله زمزم.','كبر فامتُحن مع أبيه بأمر الذبح فصبر، ثم رفعا قواعد البيت. ووصفه القرآن بصدق الوعد والأمر بالصلاة والزكاة.']],
+['إسحاق','هود والصافات',['جاءت البشرى به وأبواه كبيران، فتعجبت سارة وضحكت. بشرتها الملائكة به، ومن ورائه يعقوب، وجعله الله نبيًا من الصالحين.']],
+['يعقوب','البقرة ويوسف',['هو إسرائيل. ابتُلي بفقد يوسف ثم أخيه حتى ابيضت عيناه من الحزن، ولم ييأس من روح الله. رد الله إليه بصره وولده، وأوصى بنيه عند موته بعبادة الله وحده.']],
+['شعيب','الأعراف وهود والشعراء',['أرسل إلى مدين، وكانوا ينقصون المكيال والميزان. دعاهم إلى التوحيد والعدل فهددوه، فأخذهم العذاب ونجا المؤمنون.']],
+['هارون','طه والقصص',['أخو موسى ووزيره، وكان أفصح منه لسانًا. استخلفه موسى على قومه، فلما عبدوا العجل نهاهم وحذرهم حتى كادوا يقتلونه.']],
+['زكريا','آل عمران ومريم',['كفل مريم، ورأى عندها رزقًا، فدعا ربه ولدًا على كبر سنه. بُشر بيحيى، وكانت آيته ألا يكلم الناس ثلاث ليال وهو سليم.']],
+['يحيى','مريم وآل عمران',['أوتي الحكم صبيًا، وكان تقيًا بارًا بوالديه، لم يكن جبارًا، وسلّم الله عليه يوم ولد ويوم يموت ويوم يبعث.']],
+['إدريس','مريم والأنبياء',['وصفه القرآن بأنه صديق نبي من الصابرين، ورفعه الله مكانًا عليًا.']],
+['إلياس','الأنعام والصافات',['دعا قومه إلى ترك عبادة بعل وعبادة أحسن الخالقين فكذبوه، وأبقى الله عليه الثناء الحسن.']],
+['اليسع وذو الكفل','الأنعام والأنبياء وص',['ذكرهما الله في الأخيار، وذكر ذا الكفل في الصابرين. ولم يرد في القرآن تفصيل لحياتهما.']]);
+
+/* القصص المفصلة */
+const FULL=[
+['سيرة محمد ﷺ','بالتفصيل',[
+'<b>قبل المولد.</b> وُلد في أشرف بيوت قريش، من بني هاشم، من نسل إسماعيل. وفي العام نفسه جاء أبرهة بالفيل ليهدم الكعبة فأهلكه الله. ومات أبوه عبد الله وهو حمل في بطن أمه.',
+'<b>المولد والرضاعة.</b> وُلد يوم الاثنين، وسُئل عن صيامه فقال إنه يوم وُلد فيه (مسلم). أرضعته حليمة في بني سعد، وهناك وقعت حادثة شق صدره وهو يلعب مع الغلمان (مسلم).',
+'<b>اليتم.</b> ماتت آمنة بالأبواء وهو ابن ست، فحضنته أم أيمن، وكفله جده عبد المطلب سنتين، ثم عمه أبو طالب الذي ظل يحميه أكثر من أربعين سنة.',
+'<b>شبابه.</b> رعى الغنم لأهل مكة (البخاري)، وشهد حلف الفضول لنصرة المظلوم. تاجر في مال خديجة فرأت أمانته، فتزوجها، ورُزق منها القاسم وعبد الله وزينب ورقية وأم كلثوم وفاطمة.',
+'<b>نزول الوحي.</b> بدأ بالرؤيا الصادقة، ثم حُبب إليه الخلاء في حراء. جاءه الملك فقال: اقرأ، قال: ما أنا بقارئ. رجع يقول: زملوني. فقالت خديجة إن الله لا يخزيه أبدًا، فهو يصل الرحم ويعين المحتاج، ثم أخذته إلى ورقة بن نوفل فبشره وحذره من إخراج قومه له (البخاري).',
+'<b>الجهر والأذى.</b> صعد الصفا ونادى بطون قريش، فكذبه أبو لهب. عُذب بلال وآل ياسر، وكانت سمية أول شهيدة. أسلم حمزة ثم عمر فاعتز المسلمون. هاجر بعضهم إلى الحبشة عند ملك عادل، وحوصر بنو هاشم في الشعب نحو ثلاث سنين.',
+'<b>عام الحزن والإسراء.</b> مات أبو طالب وخديجة، ورده أهل الطائف بالحجارة، فرجا أن يخرج من أصلابهم من يعبد الله (البخاري). ثم أُسري به إلى بيت المقدس وعُرج به إلى السماء، وفُرضت خمس صلوات بأجر خمسين.',
+'<b>الهجرة.</b> بعد بيعتي العقبة تآمرت قريش على قتله، فنام علي في فراشه، وخرج مع أبي بكر إلى غار ثور. ولما خاف أبو بكر قال له: ما ظنك باثنين الله ثالثهما (البخاري). ولحقهما سراقة فساخت قوائم فرسه. ووصل المدينة في ربيع الأول.',
+'<b>بناء المدينة.</b> بنى المسجد وعمل فيه بيده، وآخى بين المهاجرين والأنصار، وكتب عهدًا مع اليهود. وحُولت القبلة إلى الكعبة، وفُرض الصيام والزكاة.',
+'<b>بدر وأحد والخندق.</b> نصر الله القلة في بدر. وفي أحد نزل أكثر الرماة عن الجبل فانقلبت الكفة، واستشهد حمزة وشُج وجه النبي. وفي الأحزاب أشار سلمان بحفر الخندق، ثم أرسل الله ريحًا وجنودًا فانصرفوا.',
+'<b>الصلح والفتح.</b> في الحديبية قبل شروطًا ظنها بعض أصحابه غبنًا فسماها القرآن فتحًا. ثم راسل الملوك، وفتح خيبر. ونقضت قريش العهد، ففتح مكة في رمضان سنة 8، وكسر الأصنام وهو يتلو: جاء الحق وزهق الباطل، وعفا عن أهلها.',
+'<b>أخلاقه في بيته.</b> كان يخيط ثوبه ويخدم أهله، فإذا حضرت الصلاة خرج إليها. وقال أنس إنه خدمه عشر سنين فما قال له أف.',
+'<b>الوداع.</b> حج سنة 10 وقال: لعلي لا ألقاكم بعد عامي هذا. مرض في صفر أو ربيع الأول، وأمر أبا بكر أن يصلي بالناس، وأوصى بالصلاة. وكان آخر كلامه: اللهم الرفيق الأعلى (البخاري). توفي يوم الاثنين سنة 11 هـ، وثبّت أبو بكر الناس بأن الله حي لا يموت.']],
+['إبراهيم الخليل','بالتفصيل',[
+'<b>النشأة.</b> نشأ في قوم يعبدون الأصنام والكواكب، وكان أبوه آزر منهم. تأمل الكوكب والقمر والشمس ليقيم الحجة على قومه، ثم أعلن أنه وجه وجهه لفاطر السماوات والأرض. ودعا أباه بأرق عبارة: يا أبت.',
+'<b>تحطيم الأصنام والنار.</b> حطمها إلا كبيرها وقال: اسألوهم إن كانوا ينطقون. فحكموا بحرقه، فقال: حسبنا الله ونعم الوكيل (البخاري)، فصارت النار بردًا وسلامًا. ثم حاج الملك الكافر فبهته بطلوع الشمس من المشرق، وهاجر ومعه لوط.',
+'<b>هاجر وزمزم.</b> وضع هاجر ورضيعها بمكة ولا أنيس. سألته: آلله أمرك؟ قال: نعم، قالت: إذن لا يضيعنا. ولما نفد الماء سعت بين الصفا والمروة سبعًا، ثم نبعت زمزم، ونزلت جرهم عندها (البخاري).',
+'<b>الابتلاء الأكبر.</b> رأى أنه يذبح ابنه، فاستسلم الأب والابن، ففداه الله بذبح عظيم. ثم بُشر بإسحاق ومن ورائه يعقوب.',
+'<b>البيت والنهاية.</b> رفع الكعبة مع إسماعيل، وأذّن في الناس بالحج. اختتن وهو ابن ثمانين (متفق عليه)، ورآه النبي ليلة المعراج مسندًا ظهره إلى البيت المعمور. أما تفاصيل وفاته فلم يثبت فيها شيء.']],
+['يوسف الصديق','بالتفصيل',[
+'<b>الطفولة.</b> هو الكريم ابن الكريم ابن الكريم ابن الكريم (البخاري): يوسف بن يعقوب بن إسحاق بن إبراهيم. رأى الكواكب والشمس والقمر ساجدين، فأوصاه أبوه بالكتمان.',
+'<b>المؤامرة.</b> قال إخوته: اقتلوه أو اطرحوه أرضًا، ثم اتفقوا على الجب. وجاءوا بدم كذب، فقال الأب: فصبر جميل. وأخرجته قافلة وباعوه بدراهم معدودة.',
+'<b>بيت العزيز.</b> أوتي حكمًا وعلمًا، وأعطي شطر الحسن (مسلم). راودته امرأة العزيز فقال: معاذ الله. وشهد شاهد بقميص قُدّ من دبر. وقطعت النسوة أيديهن لما رأينه، فاختار السجن على المعصية. واسم المرأة المشهور (زليخا) لم يثبت في القرآن ولا السنة.',
+'<b>السجن.</b> دعا صاحبيه إلى التوحيد قبل أن يعبر رؤياهما. ونسي الناجي ذكره بضع سنين، حتى رأى الملك رؤياه. ولم يخرج حتى ظهرت براءته، وأثنى النبي على صبره (متفق عليه).',
+'<b>التمكين واللقاء.</b> تولى الخزائن وأدار سنوات الخصب والجدب. احتجز أخاه بالصواع، ثم قال: أنا يوسف وهذا أخي. وقال: لا تثريب عليكم اليوم. وارتد بصر أبيه بالقميص، ودخلوا مصر آمنين.',
+'<b>الخاتمة.</b> دعا ربه أن يتوفاه مسلمًا ويلحقه بالصالحين. أما عمره ومكان دفنه فالمنقول فيهما من أخبار أهل الكتاب، لا نصدقه ولا نكذبه.']],
+['موسى الكليم','بالتفصيل',[
+'<b>المولد.</b> وُلد وفرعون يذبح الأبناء. ألقته أمه في اليم، وتتبعته أخته، ورده الله إليها مرضعًا.',
+'<b>الخروج إلى مدين.</b> وكز القبطي فمات، فاستغفر. جاءه ناصح من أقصى المدينة فخرج خائفًا. سقى للمرأتين، وتزوج إحداهما على أن يعمل ثماني سنين أو عشرًا.',
+'<b>التكليم.</b> عند الطور سمع النداء، وأوتي العصا واليد، وسأل ربه شرح صدره ووزيرًا هو أخوه هارون.',
+'<b>المواجهة.</b> قال لفرعون قولًا لينًا، فتحداه بالسحرة يوم الزينة، فسجدوا مؤمنين. ثم جاءت الآيات: الطوفان والجراد والقمل والضفادع والدم. وانفلق البحر يوم عاشوراء، ولذلك صامه النبي (متفق عليه).',
+'<b>بنو إسرائيل.</b> ذهب لميقات ربه فأضلهم السامري بالعجل. وظلوا يشقون عليه، وبرأه الله مما آذوه به، وفي الصحيحين قصة الحجر الذي فر بثوبه. ولما أبوا دخول الأرض المقدسة تاهوا أربعين سنة.',
+'<b>الخضر.</b> رحل يطلب العلم، ورأى خرق السفينة وقتل الغلام وإقامة الجدار، ثم عرف الحكمة.',
+'<b>الوفاة.</b> جاءه ملك الموت، ثم لما علم أن النهاية الموت مهما طال العمر، سأل أن يدنيه الله من الأرض المقدسة رمية بحجر. وقال النبي: لو كنت ثم لأريتكم قبره عند الكثيب الأحمر (متفق عليه). وفي المعراج كان سببًا في تخفيف الصلاة.']],
+['عيسى ابن مريم','بالتفصيل',[
+'<b>أمه.</b> نذرت امرأة عمران ما في بطنها، فولدت مريم وأعاذتها من الشيطان. كفلها زكريا، وكان يجد عندها رزقًا، واصطفاها الله على نساء العالمين.',
+'<b>المولد.</b> بشرها الملك فقالت: أنى يكون لي ولد ولم يمسسني بشر. جاءها المخاض إلى جذع النخلة، فنوديت ألا تحزني، وهزت النخلة فتساقط الرطب. وكل مولود يطعنه الشيطان غير عيسى (البخاري).',
+'<b>الرسالة.</b> تكلم في المهد، وعلمه الله التوراة والإنجيل. صنع من الطين كهيئة الطير فينفخ فيه فيكون طيرًا بإذن الله، وأبرأ وأحيا بإذنه، وبشر برسول يأتي من بعده اسمه أحمد.',
+'<b>الحواريون والمائدة.</b> قالوا: نحن أنصار الله، وطلبوا مائدة من السماء لتطمئن قلوبهم.',
+'<b>الرفع.</b> مكر به أعداؤه، وشُبه لهم، فرفعه الله إليه حيًا ولم يُقتل ولم يُصلب.',
+'<b>النزول والوفاة.</b> قال النبي إنه أولى الناس بعيسى (متفق عليه). ينزل عند المنارة البيضاء شرقي دمشق، ويقتل الدجال عند باب لُدّ (مسلم)، ويحكم بالعدل، ثم يمكث أربعين سنة ويُتوفى ويصلي عليه المسلمون (أبو داود). فوفاته لم تقع بعد.']]];
+for(const n of ['محمد','إبراهيم','يوسف','موسى','عيسى']){const i=TALES.findIndex(t=>t[0].includes(n));if(i>=0)TALES.splice(i,1)}
+TALES.unshift(...FULL);
+
+/* أكمل من الآية: ملف السورة وتوقيتات آياتها من نفس القارئ */
+let tm=null,reads=null,lastAya=0;
+async function playFrom(a){
+  stop();$('#player').hidden=false;$('#pn').textContent='جاري تحديد موضع الآية…';
+  try{
+    reads??=(await(await fetch('https://mp3quran.net/api/v3/ayat_timing/reads')).json()).filter(r=>r.rewaya.includes('حفص')&&+r.soar_count==114);
+    const R=reads.find(r=>r.folder_url==$('#pr').value)??reads.find(r=>r.name.includes('العفاسي'))??reads[0];
+    const t=await(await fetch(`https://mp3quran.net/api/v3/ayat_timing?surah=${a.s}&read=${R.id}`)).json();
+    const start=t.find(x=>+x.ayah==a.a).start_time/1000;
+    playSurah(a.s);tm=t;lastAya=0;full.src=R.folder_url+pad3(a.s)+'.mp3';full.playbackRate=rate;
+    full.onloadedmetadata=()=>{full.currentTime=start;full.onloadedmetadata=null};full.play()?.catch(()=>{});
+    $('#pn').textContent=S[a.s-1].name+' من آية '+a.a+' - '+R.name;
+  }catch(e){$('#pn').textContent='ما قدرتش أحدد الآية. اتأكد من الإنترنت.'}
+}
+full.addEventListener?.('timeupdate',()=>{
+  if(!tm||cur==null)return;const ms=full.currentTime*1000,x=tm.find(x=>ms>=x.start_time&&ms<x.end_time);
+  if(!x||x.ayah==lastAya||!x.ayah)return;lastAya=x.ayah;const id=S[cur-1].start+ +x.ayah-1;
+  if(tab=='mushaf'&&mview=='page'&&!dlg.open){target=id;document.querySelectorAll('.q span[data-i]').forEach(s=>s.classList.toggle('on',+s.dataset.i==id));app.querySelector(`[data-i="${id}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+});
+
+/* قصة موسى المطولة */
+TALES[TALES.findIndex(t=>t[0].includes('موسى'))]=['موسى الكليم','القصة المفصلة: القرآن والسنة',[
+'<b>١. مصر قبل مولده.</b> علا فرعون في الأرض وجعل أهلها شيعًا، واستضعف بني إسرائيل، يذبح أبناءهم ويستحيي نساءهم. وأراد الله أن يمنّ على المستضعفين ويجعلهم أئمة (القصص 4-6).',
+'<b>٢. المولد.</b> وُلد في زمن الخوف، فأوحى الله إلى أمه أن ترضعه، فإذا خافت عليه وضعته في التابوت وألقته في اليم، وبشرها بشارتين: أنه راجع إليها، وأنه من المرسلين (القصص 7).',
+'<b>٣. في قصر فرعون.</b> التقطه آل فرعون ليكون لهم عدوًا وحزنًا. وقالت امرأة فرعون: قرة عين لي ولك، لا تقتلوه. وألقى الله عليه محبة منه، فمن رآه أحبه.',
+'<b>٤. العودة إلى أمه.</b> أصبح فؤاد أمه فارغًا حتى كادت تبدي أمره. قالت لأخته: قصيه، فراقبته من بعيد. ورفض كل المرضعات، فدلتهم الأخت على أهل بيت يكفلونه، فرجع إلى حضن أمه آمنًا (القصص 10-13).',
+'<b>٥. الشباب والحادثة.</b> لما بلغ أشده آتاه الله حكمًا وعلمًا. دخل المدينة فوجد رجلين يقتتلان، فاستغاثه الذي من قومه، فوكز الآخر فمات، ولم يقصد قتله. فقال: رب إني ظلمت نفسي فاغفر لي، فغفر له.',
+'<b>٦. الهروب.</b> في اليوم التالي استصرخه صاحبه نفسه، وانكشف الأمر. وجاء رجل من أقصى المدينة يسعى يحذره أن الملأ يأتمرون به ليقتلوه. فخرج خائفًا يترقب بلا زاد، يدعو: رب نجني من القوم الظالمين.',
+'<b>٧. ماء مدين.</b> وجد الناس يسقون، وامرأتين تنتظران لأن أباهما شيخ كبير. سقى لهما وهو متعب جائع، ثم تولى إلى الظل وقال: رب إني لما أنزلت إلي من خير فقير.',
+'<b>٨. الزواج والعمل.</b> جاءته إحداهما تمشي على استحياء تدعوه. قص خبره على أبيها فطمأنه. وقالت ابنته: استأجره، إنه القوي الأمين. فزوجه على أن يعمل ثماني سنين، وإن أتم عشرًا فمن عنده، فقضى أكثر الأجلين (البخاري عن ابن عباس). ولم يثبت أن هذا الشيخ هو النبي شعيب.',
+'<b>٩. ليلة الطور.</b> سار بأهله في ليلة باردة، فرأى نارًا، فذهب ليأتي منها بقبس. فنودي: إني أنا ربك فاخلع نعليك، إنك بالوادي المقدس طوى. وأُمر بالتوحيد وإقام الصلاة لذكر الله.',
+'<b>١٠. العصا واليد.</b> سأله ربه: وما تلك بيمينك؟ فلما ألقى العصا صارت حية تسعى، فخاف، فقيل له: خذها ولا تخف. وأدخل يده فخرجت بيضاء من غير سوء.',
+'<b>١١. التكليف والدعاء.</b> أمره الله بالذهاب إلى فرعون، فسأل شرح الصدر وتيسير الأمر وحل عقدة لسانه، وأن يشد أزره بأخيه هارون. فأجابه: قد أوتيت سؤلك يا موسى (طه 25-36).',
+'<b>١٢. أمام فرعون.</b> أُمرا أن يقولا له قولًا لينًا لعله يتذكر. ذكّره فرعون بتربيته وبالقتيل، فاعترف موسى بما كان. وسأله: وما رب العالمين؟ فأجابه بأنه رب السماوات والأرض، فهدده بالسجن واتهمه بالجنون.',
+'<b>١٣. يوم الزينة.</b> جمع فرعون السحرة ووعدهم بالقرب. ألقوا حبالهم وعصيهم فسحروا أعين الناس، فأوجس موسى خيفة، فقيل له: لا تخف إنك أنت الأعلى. ألقى عصاه فالتهمت ما صنعوا، فخر السحرة ساجدين، لأنهم أعرف الناس أن هذا ليس سحرًا.',
+'<b>١٤. الثبات.</b> توعدهم فرعون بقطع الأيدي والأرجل والصلب، فقالوا: اقض ما أنت قاض، إنما تقضي هذه الحياة الدنيا. ودافع عن موسى رجل مؤمن من آل فرعون يكتم إيمانه (غافر 28). وسألت امرأة فرعون ربها بيتًا عنده في الجنة (التحريم 11).',
+'<b>١٥. الآيات.</b> أخذ الله آل فرعون بالسنين ونقص الثمرات، ثم الطوفان والجراد والقمل والضفادع والدم. وكلما نزل العذاب وعدوا بالإيمان، فإذا انكشف نكثوا.',
+'<b>١٦. الخروج والبحر.</b> أسرى موسى بقومه، فتبعهم فرعون بجنوده عند الشروق. قال أصحاب موسى: إنا لمدركون. قال: كلا إن معي ربي سيهدين. ضرب البحر بعصاه فانفلق، كل فرق كالطود العظيم. ولما أدرك فرعونَ الغرقُ أعلن إيمانه فلم ينفعه، ونجى الله بدنه ليكون آية.',
+'<b>١٧. عاشوراء.</b> كان ذلك يوم عاشوراء، فصامه موسى شكرًا، وصامه النبي ﷺ وقال: نحن أحق بموسى منكم (متفق عليه).',
+'<b>١٨. نعم في الصحراء.</b> مروا على قوم يعبدون أصنامًا فطلبوا إلهًا مثلها، فأنكر عليهم. وظللهم الله بالغمام، وأنزل المن والسلوى، وانفجرت من الحجر اثنتا عشرة عينًا.',
+'<b>١٩. الميقات والألواح.</b> واعده الله ثلاثين ليلة وأتمها بعشر، واستخلف هارون. كلمه ربه، فسأل الرؤية، فتجلى للجبل فجعله دكًا، وخر موسى صعقًا، فلما أفاق سبّح وتاب. وأعطاه الألواح فيها موعظة وتفصيل.',
+'<b>٢٠. العجل.</b> صنع السامري من حليهم عجلًا له خوار، فعبدوه، ونصحهم هارون فكادوا يقتلونه. رجع موسى غضبان أسفًا، وألقى الألواح، وأخذ برأس أخيه حتى سمع عذره، فدعا له ولأخيه. ثم حرق العجل ونسفه في اليم.',
+'<b>٢١. البقرة.</b> قُتل قتيل وتنازعوا فيه، فأمرهم أن يذبحوا بقرة، فشددوا بكثرة السؤال فشدد الله عليهم. فلما ذبحوها وضربوه ببعضها أحياه الله.',
+'<b>٢٢. الأرض المقدسة والتيه.</b> أمرهم بدخولها فخافوا الجبارين، وقالوا: اذهب أنت وربك فقاتلا. ولم يثبت معه إلا القليل، فحُرمت عليهم أربعين سنة يتيهون.',
+'<b>٢٣. قارون والأذى.</b> بغى قارون بماله وكان من قوم موسى، فخسف الله به وبداره. وآذاه بعض قومه فبرأه الله، وفي الصحيحين قصة الحجر الذي فر بثوبه حتى رأوه سليمًا من العيب.',
+'<b>٢٤. رحلة العلم.</b> سُئل: من أعلم الناس؟ فقال: أنا، فأوحى الله إليه أن عبدًا بمجمع البحرين أعلم منه (البخاري). سافر مع فتاه حتى نسيا الحوت، فلقي الخضر. خرق السفينة، وقتل الغلام، وأقام الجدار، وموسى لا يصبر. ثم بين له: السفينة لتسلم من ملك غاصب، والغلام رحمة بأبويه المؤمنين، والجدار تحته كنز ليتيمين.',
+'<b>٢٥. الوفاة.</b> جاءه ملك الموت فلطمه موسى، فرجع الملك إلى ربه، ثم خيّره الله أن يعيش سنين بعدد ما تغطي يده من شعر ثور. قال: ثم ماذا؟ قيل: الموت. قال: فالآن. وسأل أن يدنيه من الأرض المقدسة رمية بحجر. وقال النبي ﷺ: لو كنت ثم لأريتكم قبره إلى جانب الطريق عند الكثيب الأحمر (متفق عليه).',
+'<b>٢٦. بعد الوفاة.</b> رآه النبي ﷺ ليلة الإسراء يصلي في قبره (مسلم)، ولقيه في السماء السادسة، وراجعه موسى حتى خُففت الصلاة إلى خمس. وذكر أنه حين يفيق يوم القيامة يجد موسى آخذًا بالعرش (البخاري). رحم الله موسى، قد أوذي بأكثر من هذا فصبر.']];
+
+/* السيرة المطولة */
+TALES[TALES.findIndex(t=>t[0].includes('محمد'))]=['سيرة محمد ﷺ','السيرة المفصلة: من المولد إلى الوفاة',[
+'<b>١. العالم قبل البعثة.</b> عبد أكثر العرب الأصنام، وانتشرت العصبية والثأر ووأد البنات، وتنازع العالم الفرس والروم. وبقي أفراد على بقية من دين إبراهيم يسمون الحنفاء.',
+'<b>٢. نسبه.</b> محمد بن عبد الله بن عبد المطلب بن هاشم بن عبد مناف، من قريش، من ولد إسماعيل. وقال إن الله اصطفاه من بني هاشم (مسلم).',
+'<b>٣. عام الفيل والمولد.</b> رد الله أبرهة وفيله عن الكعبة. ووُلد ﷺ في ذلك العام يوم الاثنين، وكان أبوه قد مات وهو حمل.',
+'<b>٤. في بني سعد.</b> أرضعته ثويبة ثم حليمة السعدية. وهناك أتاه جبريل وهو يلعب فشق صدره وغسل قلبه بماء زمزم (مسلم).',
+'<b>٥. اليتم.</b> ماتت أمه بالأبواء وهو ابن ست، فكفله جده حتى الثامنة، ثم عمه أبو طالب على قلة ماله.',
+'<b>٦. العمل والأمانة.</b> رعى الغنم (البخاري)، وسافر إلى الشام في التجارة. وحضر حلف الفضول لرد المظالم. ولم يسجد لصنم، وعرفه قومه بالأمين.',
+'<b>٧. خديجة.</b> تاجر لها فربحت، وأخبرها غلامها ميسرة بصدقه، فتزوجها وهو في الخامسة والعشرين. ولم يتزوج عليها حتى ماتت. ولدت له القاسم وعبد الله وزينب ورقية وأم كلثوم وفاطمة، وولدت له مارية إبراهيم فيما بعد.',
+'<b>٨. الحجر الأسود.</b> أعادت قريش بناء الكعبة واختلفت فيمن يضع الحجر، فحكموه، فجعله في ثوب ورفعته القبائل معًا، ووضعه بيده.',
+'<b>٩. غار حراء.</b> في الأربعين جاءه جبريل: اقرأ. قال: ما أنا بقارئ، ثلاثًا، ثم نزلت أوائل العلق. رجع يرتجف: زملوني. ثبتته خديجة، وقال ورقة: هذا الناموس الذي نزل على موسى (البخاري).',
+'<b>١٠. الدعوة سرًا.</b> فتر الوحي مدة ثم نزل: يا أيها المدثر. آمنت خديجة، وأبو بكر، وعلي، وزيد. وأسلم على يد أبي بكر عثمان والزبير وغيرهما، وكانوا يجتمعون في دار الأرقم.',
+'<b>١١. الجهر.</b> صعد الصفا ونادى قريشًا: لو أخبرتكم أن خيلًا بالوادي أكنتم مصدقي؟ قالوا: نعم. فأنذرهم، فقال أبو لهب: تبًا لك (البخاري).',
+'<b>١٢. الأذى.</b> وُضع على ظهره سلى الجزور وهو ساجد. وعُذب بلال وخباب وآل ياسر. وعرضت قريش على عمه أن يكفه فأبى أن يسلمه.',
+'<b>١٣. الحبشة.</b> في السنة الخامسة هاجر المسلمون إلى ملك لا يُظلم عنده أحد. وقرأ جعفر على النجاشي من سورة مريم فأبى أن يسلمهم.',
+'<b>١٤. حمزة وعمر والحصار.</b> أسلم حمزة ثم عمر فقويت شوكة المسلمين. ثم قاطعت قريش بني هاشم وحاصرتهم في الشعب نحو ثلاث سنين حتى أكلوا ورق الشجر.',
+'<b>١٥. عام الحزن والطائف.</b> مات عمه ثم خديجة. خرج إلى الطائف فأغروا به سفهاءهم. وجاءه ملك الجبال، فقال: بل أرجو أن يخرج الله من أصلابهم من يعبده وحده (متفق عليه).',
+'<b>١٦. الإسراء والمعراج.</b> أُسري به إلى المسجد الأقصى، وصلى بالأنبياء، وعُرج به فلقي آدم وعيسى ويحيى ويوسف وإدريس وهارون وموسى وإبراهيم، وفُرضت الصلاة. وصدقه أبو بكر.',
+'<b>١٧. العقبة.</b> لقي نفرًا من الأنصار في موسم الحج، ثم كانت بيعة العقبة الأولى، وأرسل مصعب بن عمير معلمًا، ثم الثانية وفيها بايعوه على النصرة.',
+'<b>١٨. الهجرة.</b> نام علي في فراشه ليرد الأمانات. ومكث مع أبي بكر في غار ثور ثلاثًا، ودليلهما عبد الله بن أريقط. لحقهما سراقة فساخت فرسه. ونزل قباء وبنى مسجدها، ثم دخل المدينة.',
+'<b>١٩. الدولة.</b> بنى مسجده، وآخى بين المهاجرين والأنصار، وكتب وثيقة المدينة. وشُرع الأذان بصوت بلال، وحُولت القبلة، وفُرض رمضان والزكاة.',
+'<b>٢٠. بدر (2 هـ).</b> خرج للقافلة فلقي الجيش. نحو 313 أمام نحو ألف. دعا حتى سقط رداؤه، فأمدهم الله بالملائكة. قُتل أبو جهل، وأُسر سبعون قُبل منهم الفداء.',
+'<b>٢١. أحد (3 هـ).</b> ثبّت الرماة على الجبل، فنزل أكثرهم للغنيمة، فالتف خالد من خلفهم. استشهد حمزة ومصعب وسبعون، وشُج وجه النبي وكُسرت رباعيته.',
+'<b>٢٢. الأحزاب (5 هـ).</b> تحالفت قريش وغطفان، فحفر المسلمون الخندق بمشورة سلمان، وربط النبي على بطنه حجرًا. ونقضت بنو قريظة العهد. ثم أرسل الله ريحًا ففرقتهم.',
+'<b>٢٣. حادثة الإفك.</b> رمى المنافقون عائشة رضي الله عنها، وصبرت شهرًا حتى نزلت براءتها في سورة النور.',
+'<b>٢٤. الحديبية (6 هـ).</b> خرج معتمرًا فصدته قريش. بايعه أصحابه تحت الشجرة، ثم صالحهم على هدنة عشر سنين. سماه القرآن فتحًا، ودخل الناس بعده في الإسلام أفواجًا.',
+'<b>٢٥. الملوك وخيبر ومؤتة.</b> كتب إلى هرقل وكسرى والمقوقس والنجاشي. وفتح خيبر في السابعة، واعتمر عمرة القضاء. وفي مؤتة استشهد زيد ثم جعفر ثم ابن رواحة، وانسحب خالد بالجيش.',
+'<b>٢٦. فتح مكة (8 هـ).</b> نقض حلفاء قريش العهد، فسار في عشرة آلاف. قال: من دخل دار أبي سفيان فهو آمن. دخلها خاشعًا، وكسر الأصنام، وأذن بلال فوق الكعبة.',
+'<b>٢٧. حنين وتبوك.</b> أعجبتهم الكثرة في حنين فانكشفوا، فثبت النبي ونادى: أنا النبي لا كذب، فانتصروا. وأعطى المؤلفة قلوبهم، ورضي الأنصار بأن يرجعوا برسول الله. وفي 9 هـ خرج إلى تبوك في العسرة، وجهز عثمان جانبًا من الجيش، ثم توالت الوفود.',
+'<b>٢٨. في بيته وأخلاقه.</b> كان في خدمة أهله، وما ضرب بيده امرأة ولا خادمًا، وما خُير بين أمرين إلا اختار أيسرهما ما لم يكن إثمًا. وقالت عائشة: كان خلقه القرآن (مسلم). ومات ابنه إبراهيم فقال: إن العين تدمع والقلب يحزن.',
+'<b>٢٩. حجة الوداع (10 هـ).</b> خطب فحرم الدماء والأموال والأعراض، ووضع ربا الجاهلية ودماءها، وأوصى بالنساء وبالتمسك بكتاب الله، ثم قال: ألا هل بلغت؟ اللهم فاشهد. ونزل: اليوم أكملت لكم دينكم.',
+'<b>٣٠. المرض والوفاة.</b> اشتد وجعه فاستأذن أن يُمرَّض عند عائشة، وأمر أبا بكر بالصلاة، وأسر إلى فاطمة فبكت ثم ضحكت. وأوصى: الصلاة وما ملكت أيمانكم. وتوفي يوم الاثنين من ربيع الأول سنة 11 هـ ورأسه في حجر عائشة، وهو يقول: اللهم الرفيق الأعلى.',
+'<b>٣١. بعد الوفاة.</b> اضطرب الناس، فقال أبو بكر: من كان يعبد محمدًا فإن محمدًا قد مات، ومن كان يعبد الله فإن الله حي لا يموت (البخاري). ودُفن في حجرة عائشة، وعمره ثلاث وستون سنة. ﷺ.']];
+
+let zoom=store.get('zoom',1);
+function sizeQ(el){el.style.fontSize=el.dataset.base*zoom+'px';el.classList.toggle('zm',zoom>1)}
+async function download(){
+  const b=$('#dl');b.disabled=true;
+  try{for(let p=1;p<=604;p++){const j=await pageData(p);await Promise.all([...new Set(j.lines.flatMap(l=>l.words.map(w=>w.font||j.font)))].map(qfont));b.textContent=`تم تنزيل ${p} من 604`}
+    b.textContent=(await idb('qc:604'))?'المصحف محفوظ على الجهاز':'المتصفح ما سمحش بالحفظ على الجهاز'}
+  catch(e){b.textContent='التنزيل وقف، دوس تاني يكمل';b.disabled=false}
+}
+/* مواقيت الصلاة بالحساب الفلكي (طريقة الهيئة المصرية) */
+function times(date,lat,lon){
+  const r=Math.PI/180,sin=x=>Math.sin(x*r),cos=x=>Math.cos(x*r);
+  const d=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate(),12)/864e5-10957.5;
+  const g=357.529+.98560028*d,q=(280.459+.98564736*d)%360,L=q+1.915*sin(g)+.02*sin(2*g),e=23.439-36e-8*d;
+  const ra=Math.atan2(cos(e)*sin(L),cos(L))/r/15,dec=Math.asin(sin(e)*sin(L))/r;
+  const eq=((q/15-ra)%24+36)%24-12,noon=12-date.getTimezoneOffset()/60-lon/15-eq;
+  const T=alt=>Math.acos((sin(alt)-sin(lat)*sin(dec))/(cos(lat)*cos(dec)))/r/15;
+  const asr=Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*r)))/r;
+  return{'الفجر':noon-T(-19.5),'الشروق':noon-T(-.833),'الظهر':noon,'العصر':noon+T(asr),'المغرب':noon+T(-.833),'العشاء':noon+T(-17.5)};
+}
+const hm=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+let beepCtx,lastSal=Date.now(),fired='';
+function beep(){try{beepCtx??=new AudioContext();beepCtx.resume();const o=beepCtx.createOscillator();o.connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+.6)}catch(e){}}
+async function alertMe(text,adhan){
+  navigator.vibrate?.([400,200,400]);
+  const t=document.createElement('button');t.className='p';t.textContent=text;t.style.cssText='position:fixed;top:12px;left:12px;right:12px;z-index:9';document.body.append(t);
+  let au;const f=adhan&&await idb('adhan');
+  if(f){au=new Audio(URL.createObjectURL(f));au.play().catch(beep)}
+  else if(!adhan&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang='ar';speechSynthesis.speak(u)}else beep();
+  t.onclick=()=>{au?.pause();t.remove()};if(!au)setTimeout(()=>t.remove(),20000);
+}
+function prayer(){
+  const city=store.get('city','القاهرة'),n=store.get('sal',0),t=times(new Date(),...CITY[city]);
+  app.innerHTML=`<div class="row"><select id="pc">${Object.keys(CITY).map(c=>`<option ${c==city?'selected':''}>${c}</option>`).join('')}</select></div>${Object.entries(t).map(([k,v])=>`<div class="box" style="display:flex;justify-content:space-between"><b>${k}</b><span>${hm(v)}</span></div>`).join('')}
+  <h2>التذكيرات</h2><select id="sl">${[0,10,30,60].map(m=>`<option value="${m}" ${m==n?'selected':''}>${m?'صل على النبي كل '+m+' دقايق':'تذكير الصلاة على النبي متوقف'}</option>`).join('')}</select><p>ملف صوت الأذان من موبايلك:</p><input type="file" id="af" accept="audio/*"><button class="opt" id="try">جرّب التنبيه</button><p><small>التنبيهات بتشتغل والتطبيق مفتوح بس.</small></p>`;
+  $('#pc').onchange=e=>{store.set('city',e.target.value);schedule();prayer()};
+  $('#sl').onchange=e=>{store.set('sal',+e.target.value);lastSal=Date.now();schedule()};
+  $('#af').onchange=e=>{const f=e.target.files[0];if(f)idb('adhan',f)};
+  $('#try').onclick=()=>alertMe('حان وقت الصلاة',true);
+}
+setInterval(()=>{
+  const now=new Date(),cur_=hm(now.getHours()+now.getMinutes()/60);
+  const hit=Object.entries(times(now,...CITY[store.get('city','القاهرة')])).find(([k,v])=>k!='الشروق'&&hm(v)==cur_);
+  if(hit&&fired!=now.toDateString()+hit[0]){fired=now.toDateString()+hit[0];alertMe('حان الآن وقت صلاة '+hit[0],true)}
+  const n=store.get('sal',0);if(n&&Date.now()-lastSal>=n*6e4){lastSal=Date.now();alertMe('اللهم صل وسلم على نبينا محمد',false)}
+},20000);
+
+/* داخل تطبيق APK: إشعارات النظام تشتغل والتطبيق مقفول */
+async function schedule(){
+  const L=window.Capacitor?.Plugins?.LocalNotifications;if(!L)return;
+  try{
+    if((await L.requestPermissions()).display!='granted')return;
+    const old=(await L.getPending()).notifications;if(old.length)await L.cancel({notifications:old.map(x=>({id:x.id}))});
+    const list=[],now=Date.now(),city=store.get('city','القاهرة'),n=store.get('sal',0);let id=1;
+    const add=(at,title)=>{if(at>now)list.push({id:id++,title,body:'رفيق القرآن',schedule:{at:new Date(at),allowWhileIdle:true}})};
+    for(let d=0;d<7;d++){const day=new Date();day.setDate(day.getDate()+d);
+      for(const [k,v] of Object.entries(times(day,...CITY[city])))if(k!='الشروق')add(new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,Math.round(v*60)).getTime(),'حان وقت صلاة '+k)}
+    if(n)for(let i=1;i<=60;i++)add(now+i*n*6e4,'اللهم صل وسلم على نبينا محمد');
+    await L.schedule({notifications:list});
+  }catch(e){}
+}
+
+init();schedule();
+</script>
+</body>
+</html>
