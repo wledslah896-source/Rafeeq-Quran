@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0c3b36">
 <title>رفيق القرآن</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -154,10 +155,10 @@ function home(){
 }
 function look(){
   const set=(a,l)=>`<div class="row">${l.map(([k,t])=>`<button data-${a}="${k}">${t}</button>`).join('')}</div>`;
-  dlg.innerHTML=`<h2>حجم الخط</h2><div class="row"><button id="zo">أصغر</button><b id="zv">${Math.round(zoom*100)}%</b><button id="zi">أكبر</button></div><p><small>عند 100% السطور مطابقة للمصحف، وعند التكبير الكلام بينزل لسطر جديد جوه الإطار.</small></p><button class="opt" id="dl">تنزيل المصحف للقراءة بدون نت</button><h2>لون التطبيق</h2>${set('c',[['','زمردي'],['paper','ورقي'],['blue','أزرق'],['rose','عنابي'],['night','ليلي']])}<h2>شكل صفحة المصحف</h2>${set('f',[['','مزخرف'],['soft','ناعم'],['plain','بسيط'],['royal','ملكي'],['arch','محراب'],['lines','مسطّر'],['emerald','زمردي'],['gold','ذهبي'],['parch','رق قديم'],['sea','لازوردي']])}<button class="p" id="ok">تم</button>`;
+  dlg.innerHTML=`<h2>حجم الخط</h2><div class="row"><button id="zo">أصغر</button><b id="zv">${Math.round(zoom*100)}%</b><button id="zi">أكبر</button></div><p><small>عند 100% السطور مطابقة للمصحف، وعند التكبير الكلام بينزل لسطر جديد جوه الإطار.</small></p><button class="opt" id="dl">تنزيل المصحف للقراءة بدون نت</button><button class="opt" id="da">تنزيل تلاوة القارئ الحالي (مساحة كبيرة)</button><h2>لون التطبيق</h2>${set('c',[['','زمردي'],['paper','ورقي'],['blue','أزرق'],['rose','عنابي'],['night','ليلي']])}<h2>شكل صفحة المصحف</h2>${set('f',[['','مزخرف'],['soft','ناعم'],['plain','بسيط'],['royal','ملكي'],['arch','محراب'],['lines','مسطّر'],['emerald','زمردي'],['gold','ذهبي'],['parch','رق قديم'],['sea','لازوردي']])}<button class="p" id="ok">تم</button>`;
   dlg.onclick=e=>{const d=e.target.dataset;if(d.c!==undefined)theme(d.c);if(d.f!==undefined){document.documentElement.dataset.m=d.f;store.set('frame',d.f)}};
   const z=d=>{zoom=Math.min(2.2,Math.max(1,Math.round((zoom+d)*10)/10));store.set('zoom',zoom);$('#zv').textContent=Math.round(zoom*100)+'%';document.body.style.setProperty('--fs',24*zoom+'px');document.querySelectorAll('.q[data-base]').forEach(sizeQ)};
-  $('#zo').onclick=()=>z(-.2);$('#zi').onclick=()=>z(.2);$('#dl').onclick=download;
+  $('#zo').onclick=()=>z(-.2);$('#zi').onclick=()=>z(.2);$('#dl').onclick=download;$('#da').onclick=downloadAudio;
   $('#ok').onclick=()=>dlg.close();dlg.showModal();
 }
 function goAyah(a){page=a.p;target=a.id;mview='page';store.set('page',page);show();app.querySelector(`[data-i="${a.id}"]`)?.scrollIntoView({block:'center'})}
@@ -456,6 +457,7 @@ const pad3=n=>String(n).padStart(3,'0'),mmss=s=>isFinite(s)?Math.floor(s/60)+':'
 const srcOf=n=>{const r=$('#pr').value;return r?r+pad3(n)+'.mp3':`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${n}.mp3`};
 function playSurah(n){
   tm=null;
+  idb('au:'+srcOf(n)).then(b=>{if(b&&!tm&&cur==n){full.src=URL.createObjectURL(b);full.playbackRate=rate;full.play()?.catch(()=>{})}});
   one.pause();cur=n;setTimeout(bar);full.src=srcOf(n);full.playbackRate=full.defaultPlaybackRate=rate;full.play()?.catch(()=>{});
   $('#pn').textContent=S[n-1].name;
   if(typeof MediaMetadata!='undefined'&&navigator.mediaSession){
@@ -829,7 +831,7 @@ function beep(){try{beepCtx??=new AudioContext();beepCtx.resume();const o=beepCt
 async function alertMe(text,adhan){
   navigator.vibrate?.([400,200,400]);
   const t=document.createElement('button');t.className='p';t.textContent=text;t.style.cssText='position:fixed;top:12px;left:12px;right:12px;z-index:9';document.body.append(t);
-  let au;const f=adhan&&await idb('adhan');
+  let au;const f=await idb(adhan?'adhan':'salawat');
   if(f){au=new Audio(URL.createObjectURL(f));au.play().catch(beep)}
   else if(!adhan&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang='ar';speechSynthesis.speak(u)}else beep();
   t.onclick=()=>{au?.pause();t.remove()};if(!au)setTimeout(()=>t.remove(),20000);
@@ -864,6 +866,15 @@ async function schedule(){
     await L.schedule({notifications:list});
   }catch(e){}
 }
+
+async function downloadAudio(){
+  const b=$('#da');b.disabled=true;let n=1;
+  try{for(;n<=114;n++){const u=srcOf(n);if(!await idb('au:'+u)){const r=await fetch(u);if(!r.ok)throw 0;await idb('au:'+u,await r.blob());if(!await idb('au:'+u))throw 0}b.textContent=`تم تنزيل ${n} من 114 سورة`}}
+  catch(e){b.textContent='وقف عند سورة '+n+'. دوس تاني يكمل';b.disabled=false}
+}
+for(const k of ['adhan','salawat'])fetch(k+'.mp3').then(async r=>{if(r.ok)await idb(k,await r.blob())}).catch(()=>{});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.();
 
 init();schedule();
 </script>
